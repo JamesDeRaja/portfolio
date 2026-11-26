@@ -7,11 +7,11 @@ export default function OverdrawStereoLabPage() {
 
   return (
     <div className="min-h-screen bg-void-950">
-    <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
       <Seo
         title="Stereo Overdraw Lab — James De Raja"
         description="Stereo overdraw lab evaluating double-eye transparency cost, fragment amplification, and GPU budget pressure in XR rendering."
-        canonicalPath="https://james.alphaden.club/lab/overdraw-stereo"
+        canonicalPath="https://jamesderaja.com/lab/overdraw-stereo"
         ogType="article"
         structuredData={{
           '@context': 'https://schema.org',
@@ -24,8 +24,8 @@ export default function OverdrawStereoLabPage() {
         }}
       />
       <PageHero
-        backHref="/#writing"
-        backLabel="Back to Writing"
+        backHref="/game-labs"
+        backLabel="Back to Game Labs"
         category="Lab Article"
         title="Why Overdraw Kills Performance in Stereo Rendering"
         description="Stereo rendering amplifies fragment cost and exposes overdraw hotspots quickly. We break down practical ways to inspect transparent layers, UI composition, and material behavior to keep fill-rate healthy."
@@ -187,7 +187,7 @@ export default function OverdrawStereoLabPage() {
           </Link>
         </div>
       </section>
-    </main>
+    </div>
     </div>
   );
 }

@@ -1,147 +1,121 @@
-import { useState, useEffect } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, Download, Sun, Moon } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
-import SmartLink from './SmartLink';
-import { useTheme } from '../contexts/ThemeContext';
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import { useTheme } from "../contexts/ThemeContext";
+import { categories, portfolioProjects, resumeHref } from "../data/portfolio";
 
-const navItems = [
-  { label: 'Case Studies', hash: 'case-studies' },
-  { label: 'Evidence', hash: 'evidence' },
-  { label: 'Tech Focus', hash: 'tech-focus' },
-  { label: 'Experience', hash: 'experience' },
-  { label: 'Skills', hash: 'skills' },
-  { label: 'Contact', hash: 'contact' },
-];
+const navigationCategories = ["game-labs", "games", "zoho", "projects", "college"].flatMap(
+  (slug) => categories.filter((category) => category.slug === slug),
+);
 
 export default function Navbar() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const location = useLocation();
-  const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  const activeProject = portfolioProjects.find((project) => `/projects/${project.slug}` === pathname || project.detailPath === pathname);
   const { theme, toggle } = useTheme();
-
+  const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  function handleNavClick(hash: string) {
-    setMobileOpen(false);
-    if (location.pathname === '/') {
-      const el = document.getElementById(hash);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
+    setOpen(false);
+  }, [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButton.current?.focus();
       }
-    } else {
-      navigate(`/#${hash}`);
-    }
-  }
-
+    };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [open]);
   return (
-    <header
-      className={`sticky top-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? 'border-b border-neon/10 bg-void-950/80 backdrop-blur-xl'
-          : 'bg-transparent'
-      }`}
-    >
+    <header className="site-header">
       <nav
+        className="portfolio-container header-inner"
         aria-label="Main navigation"
-        className="mx-auto flex w-full max-w-screen-2xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8"
       >
-        {/* Logo */}
-        <Link to="/" className="group flex items-center gap-2">
-          <div className="h-8 w-8 overflow-hidden rounded-lg bg-neon/5">
-            <img src="/favicon.ico" alt="JD favicon logo" className="h-full w-full object-cover" />
-          </div>
-          <span className="text-sm font-semibold tracking-tight text-white/90 transition group-hover:text-neon">
-            James De Raja
+        <Link className="brand" to="/" aria-label="James De Raja — Home">
+          <span className="brand-monogram">
+            jd<span>.</span>
           </span>
+          <span className="brand-name">James De Raja</span>
         </Link>
-
-        {/* Desktop nav */}
-        <div className="hidden items-center gap-1 md:flex">
-          {navItems.map((item) => (
-            <button
-              key={item.label}
-              type="button"
-              onClick={() => handleNavClick(item.hash)}
-              className="rounded-lg px-3 py-2 text-sm text-slate-400 transition-colors hover:bg-white/5 hover:text-neon"
+        <div className="desktop-navigation">
+          {navigationCategories.map((category) => (
+            <NavLink
+              key={category.slug}
+              to={`/${category.slug}`}
+              className={({ isActive }) =>
+                (activeProject ? activeProject.categories[0] === category.slug : isActive) ? "nav-link active" : "nav-link"
+              }
             >
-              {item.label}
-            </button>
+              {category.shortTitle}
+            </NavLink>
           ))}
         </div>
-
-        {/* Actions */}
-        <div className="flex items-center gap-2">
-          <SmartLink
-            href="/raw-data"
-            className="hidden rounded-lg border border-neon/20 px-3 py-2 text-xs font-medium text-neon transition hover:border-neon/40 hover:text-neon-300 sm:inline-flex"
-          >
-            Captures
-          </SmartLink>
-          <SmartLink
-            href="/resume/viewer.html?file=James%20De%20Raja%20Resume.pdf"
-            className="btn-primary hidden rounded-lg px-4 py-2 text-sm font-medium sm:inline-flex"
-          >
-            View Resume
-          </SmartLink>
+        <div className="header-actions">
           <a
-            href="/resume/James%20De%20Raja%20Resume.pdf"
-            download
-            className="rounded-lg border border-white/10 p-2 text-slate-400 transition hover:border-neon/30 hover:text-neon"
-            aria-label="Download resume PDF"
+            className="header-contact"
+            href="mailto:jamesderaja@gmail.com?subject=Engineering%20opportunity"
           >
-            <Download size={16} />
+            Contact
+          </a>
+          <a className="resume-link" href={resumeHref}>
+            Resume
+            <ArrowUpRight size={14} aria-hidden="true" />
           </a>
           <button
             type="button"
+            className="icon-button"
             onClick={toggle}
-            className="rounded-lg border border-white/10 p-2 text-slate-400 transition hover:border-neon/30 hover:text-neon"
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-label={
+              theme === "light" ? "Switch to dark mode" : "Switch to light mode"
+            }
           >
-            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+            {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
           </button>
           <button
+            ref={menuButton}
             type="button"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="rounded-lg p-2 text-slate-400 hover:bg-white/5 hover:text-neon md:hidden"
-            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={mobileOpen}
+            className="icon-button mobile-toggle"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            onClick={() => setOpen((value) => !value)}
           >
-            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+            {open ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </nav>
-
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden border-t border-white/5 bg-void-950/95 backdrop-blur-xl md:hidden"
-          >
-            <div className="px-4 py-4 space-y-1">
-              <Link to="/raw-data" onClick={() => setMobileOpen(false)} className="block w-full rounded-lg px-3 py-3 text-left text-sm text-neon transition hover:bg-white/5 hover:text-neon-300">Captures</Link>
-              {navItems.map((item) => (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={() => handleNavClick(item.hash)}
-                  className="block w-full rounded-lg px-3 py-3 text-left text-sm text-slate-300 transition hover:bg-white/5 hover:text-neon"
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {open && (
+        <nav
+          className="mobile-navigation portfolio-container"
+          aria-label="Mobile navigation"
+          id="mobile-navigation"
+        >
+          <NavLink to="/" onClick={() => setOpen(false)}>
+            Home
+          </NavLink>
+          {navigationCategories.map((category) => (
+            <NavLink
+              key={category.slug}
+              to={`/${category.slug}`}
+              onClick={() => setOpen(false)}
+            >
+              {category.title}
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </NavLink>
+          ))}
+          <a href={resumeHref}>
+            Resume
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
+          <a href="mailto:jamesderaja@gmail.com">
+            Contact
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
+        </nav>
+      )}
     </header>
   );
 }

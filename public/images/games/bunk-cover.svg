@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="686" viewBox="0 0 1200 686" role="img" aria-labelledby="title desc">
+<title id="title">Bonkadoodle project cover</title><desc id="desc">A typographic cover for the Bonkadoodle browser army auto-battler.</desc>
+<rect width="1200" height="686" fill="#252b38"/>
+<g fill="none" stroke="#424b60"><rect x="50" y="50" width="1100" height="586" rx="8"/><path d="M850 50v586M50 510h1100"/><circle cx="980" cy="280" r="80"/><path d="m920 220 120 120m-120 0 120-120"/></g>
+<text x="95" y="150" fill="#b6c3dd" font-family="Arial,sans-serif" font-size="22" letter-spacing="5">INDEPENDENT PROJECT</text>
+<text x="90" y="395" fill="#f1f0eb" font-family="Arial,sans-serif" font-size="102" font-weight="700" letter-spacing="-6">Bonkadoodle</text>
+<text x="95" y="580" fill="#b6c3dd" font-family="Arial,sans-serif" font-size="25">Recruit. Merge. Battle.</text>
+</svg>

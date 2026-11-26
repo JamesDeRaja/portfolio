@@ -1,4 +1,3 @@
-import React from 'react';
 import { Download, Award, Calendar } from 'lucide-react';
 import SmartLink from './SmartLink';
 import { unityGameDevYearsLabel } from '../utils/experience';

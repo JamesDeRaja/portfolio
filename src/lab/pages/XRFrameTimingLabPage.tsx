@@ -8,11 +8,11 @@ import { Seo } from '../../components/Seo';
 export default function XRFrameTimingLabPage() {
   return (
     <div className="min-h-screen bg-void-950">
-    <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
       <Seo
         title="XR Frame Timing Lab — James De Raja"
         description="Lab article on XR frame deadlines, compositor sync points, and practical profiling signals for reducing reprojection risk."
-        canonicalPath="https://james.alphaden.club/lab/xr-frame-timing"
+        canonicalPath="https://jamesderaja.com/lab/xr-frame-timing"
         ogType="article"
         structuredData={{
           '@context': 'https://schema.org',
@@ -25,8 +25,8 @@ export default function XRFrameTimingLabPage() {
         }}
       />
       <PageHero
-        backHref="/#writing"
-        backLabel="Back to Writing"
+        backHref="/game-labs"
+        backLabel="Back to Game Labs"
         category="Lab Article"
         title="Understanding XR Frame Timing and Performance Constraints"
         description="XR frame timing is less forgiving than traditional display loops. This article explains how prediction windows, compositor deadlines, and synchronization points constrain engineering decisions when tuning Unity scenes."
@@ -138,7 +138,7 @@ export default function XRFrameTimingLabPage() {
           </SmartLink>
         </div>
       </section>
-    </main>
+    </div>
     </div>
   );
 }

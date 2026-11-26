@@ -3,13 +3,6 @@ import { Github, ExternalLink } from 'lucide-react';
 import { Seo } from '../../components/Seo';
 import PageHero from '../../components/PageHero';
 
-const cardVariants = {
-  initial: { opacity: 0, y: 16 },
-  whileInView: { opacity: 1, y: 0 },
-  transition: { duration: 0.5 },
-  viewport: { once: true },
-};
-
 function SectionCard({ label, title, children }: { label: string; title: string; children: React.ReactNode }) {
   return (
     <motion.div
@@ -74,11 +67,11 @@ export default function SoftMaskProCaseStudyPage() {
         <div className="absolute right-1/4 bottom-0 h-[400px] w-[400px] rounded-full bg-electric/[0.03] blur-[130px]" />
       </div>
 
-      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
         <Seo
           title="SoftMaskPro performance study — Unity UI masking and overdraw | James De Raja"
           description="A Unity UI performance study analyzing masking cost, stacked transparency, overdraw, Canvas rebuild behavior, and GPU/CPU bottlenecks in controlled rendering tests."
-          canonicalPath="https://james.alphaden.club/case-studies/softmaskpro"
+          canonicalPath="https://jamesderaja.com/case-studies/softmaskpro"
           ogType="article"
           structuredData={{
             '@context': 'https://schema.org',
@@ -92,8 +85,8 @@ export default function SoftMaskProCaseStudyPage() {
           }}
         />
         <PageHero
-          backHref="/"
-          backLabel="Back to Portfolio"
+          backHref="/game-labs"
+          backLabel="Back to Game Labs"
           category="Case Study"
           title="SoftMaskPro — Unity UI Rendering Cost"
           subtitle="UI Masking Cost Predictability"
@@ -339,7 +332,7 @@ export default function SoftMaskProCaseStudyPage() {
             </a>
           </motion.div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

@@ -1,4 +1,3 @@
-import React from 'react';
 import { Target, Users, Trophy, Zap } from 'lucide-react';
 import { unityGameDevYearsLabel } from '../utils/experience';
 

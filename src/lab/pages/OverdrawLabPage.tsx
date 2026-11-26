@@ -5,11 +5,11 @@ import { Seo } from '../../components/Seo';
 export default function OverdrawLabPage() {
   return (
     <div className="min-h-screen bg-void-950">
-    <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
       <Seo
         title="Overdraw Lab — James De Raja"
         description="Controlled overdraw stress test quantifying fragment pressure, transparent pass escalation, and GPU bottleneck behavior in Unity XR."
-        canonicalPath="https://james.alphaden.club/lab/overdraw"
+        canonicalPath="https://jamesderaja.com/lab/overdraw"
         ogType="article"
         structuredData={{
           '@context': 'https://schema.org',
@@ -82,7 +82,7 @@ export default function OverdrawLabPage() {
           />
         </div>
       </section>
-    </main>
+    </div>
     </div>
   );
 }

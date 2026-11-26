@@ -5,6 +5,8 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App.tsx';
 import { ThemeProvider } from './contexts/ThemeContext.tsx';
 import './index.css';
+import './editorial.css';
+import './motion.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -1,4 +1,3 @@
-import React from 'react';
 import { Building, Star, Handshake } from 'lucide-react';
 
 const Publishers = () => {

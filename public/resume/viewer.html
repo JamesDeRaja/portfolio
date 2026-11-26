@@ -3,7 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Resume Viewer</title>
+    <title>James De Raja — Unity &amp; XR Resume</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="icon" href="/favicon.ico?v=2" />
+    <meta name="theme-color" content="#161817" />
+    <meta name="color-scheme" content="dark light" />
     <style>
       html,
       body {
@@ -25,13 +29,13 @@
   <body>
     <iframe id="resumeFrame" title="Resume PDF"></iframe>
     <script>
-      const allowedFiles = new Set(['James De Raja Resume.pdf']);
+      const allowedFiles = new Set(['James De Raja Resume.pdf', 'JamesDeRaja_Resume_Software-Engineering.pdf', 'JamesDeRaja_Resume_Unity-Rendering-Performance.pdf', 'JamesDeRaja_Resume_XR-Performance-Engineer.pdf']);
 
       const params = new URLSearchParams(window.location.search);
-      const file = params.get('file') || 'James De Raja Resume.pdf';
-      const selectedFile = allowedFiles.has(file) ? file : 'James De Raja Resume.pdf';
+      const file = params.get('file') || 'JamesDeRaja_Resume_Unity-Rendering-Performance.pdf';
+      const selectedFile = allowedFiles.has(file) ? file : 'JamesDeRaja_Resume_Unity-Rendering-Performance.pdf';
 
-      const resumeName = selectedFile.replace(/\.pdf$/i, '');
+      const resumeName = selectedFile === 'JamesDeRaja_Resume_Unity-Rendering-Performance.pdf' ? 'James De Raja - Unity Rendering & XR Performance Resume' : selectedFile === 'JamesDeRaja_Resume_XR-Performance-Engineer.pdf' ? 'James De Raja - XR Performance Resume' : selectedFile === 'JamesDeRaja_Resume_Software-Engineering.pdf' ? 'James De Raja - Software Engineering Resume' : 'James De Raja - Resume';
       document.title = resumeName;
 
       const frame = document.getElementById('resumeFrame');

@@ -12,11 +12,11 @@ export default function ProfilingToolkitCaseStudyPage() {
         <div className="absolute right-1/4 bottom-0 h-[400px] w-[400px] rounded-full bg-electric/[0.03] blur-[130px]" />
       </div>
 
-      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
         <Seo
           title="Profiling Toolkit Case Study — James De Raja"
           description="Case study on a Unity runtime profiling overlay that shortens bottleneck triage from symptom capture to mitigation-ready evidence."
-          canonicalPath="https://james.alphaden.club/case-studies/profiling-toolkit"
+          canonicalPath="https://jamesderaja.com/case-studies/profiling-toolkit"
           ogType="article"
           structuredData={{
             '@context': 'https://schema.org',
@@ -30,8 +30,8 @@ export default function ProfilingToolkitCaseStudyPage() {
           }}
         />
         <PageHero
-          backHref="/"
-          backLabel="Back to Portfolio"
+          backHref="/game-labs"
+          backLabel="Back to Game Labs"
           category="Case Study"
           title="Unity Performance & Profiling Toolkit"
           subtitle="Runtime Triage Instrumentation"
@@ -162,7 +162,7 @@ export default function ProfilingToolkitCaseStudyPage() {
             </a>
           </motion.div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

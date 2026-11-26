@@ -76,11 +76,11 @@ export default function UpdateStrategiesVariantAPage() {
       <Seo
         title="Variant A — Lifecycle Control | Update Strategies at Scale"
         description="Deep dive into Scene A of the Unity update architecture study: 10,000 passive enemies with bullet lifecycle churn. Establishes the render and GC baseline."
-        canonicalPath="https://james.alphaden.club/case-studies/update-strategies-scale/variant-a"
+        canonicalPath="https://jamesderaja.com/case-studies/update-strategies-scale/variant-a"
         ogType="article"
       />
 
-      <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
         {/* Back nav */}
         <div className="mb-8 flex items-center gap-2 text-sm text-slate-500">
           <Link to={PARENT} className="hover:text-neon transition-colors">
@@ -335,7 +335,7 @@ export default function UpdateStrategiesVariantAPage() {
             </svg>
           </Link>
         </nav>
-      </main>
+      </div>
     </div>
   );
 }

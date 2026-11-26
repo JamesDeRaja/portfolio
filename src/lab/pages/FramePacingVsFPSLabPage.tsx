@@ -9,11 +9,11 @@ export default function FramePacingVsFPSLabPage() {
 
   return (
     <div className="min-h-screen bg-void-950">
-    <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
       <Seo
         title="Frame Pacing vs FPS Lab — James De Raja"
         description="Lab article showing why stable frame pacing can outperform higher but inconsistent FPS in XR and real-time rendering workloads."
-        canonicalPath="https://james.alphaden.club/lab/frame-pacing-vs-fps"
+        canonicalPath="https://jamesderaja.com/lab/frame-pacing-vs-fps"
         ogType="article"
         structuredData={{
           '@context': 'https://schema.org',
@@ -26,8 +26,8 @@ export default function FramePacingVsFPSLabPage() {
         }}
       />
       <PageHero
-        backHref="/#writing"
-        backLabel="Back to Writing"
+        backHref="/game-labs"
+        backLabel="Back to Game Labs"
         category="Lab Article"
         title="Frame Pacing vs FPS: What Engineers Get Wrong"
         description="Stable pacing matters more than a single peak FPS number. Learn how to interpret variance, spike patterns, and pacing discipline so delivered experiences feel consistently smooth under real workload."
@@ -176,7 +176,7 @@ export default function FramePacingVsFPSLabPage() {
           </Link>
         </div>
       </section>
-    </main>
+    </div>
     </div>
   );
 }

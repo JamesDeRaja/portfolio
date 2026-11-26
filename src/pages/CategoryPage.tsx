@@ -1,0 +1,138 @@
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import {
+  CategoryIcon,
+  ContactPanel,
+  ProjectCard,
+  SectionHeading,
+  StorySections,
+} from "../components/Portfolio";
+import { Seo } from "../components/Seo";
+import { labLinks, portfolioProjects } from "../data/portfolio";
+import { disciplineGuides } from "../data/editorial";
+import { ReadingGuide } from "../components/ReadingGuide";
+import { CountUpMetric } from "../components/Motion";
+import type { PortfolioCategory } from "../types";
+
+export default function CategoryPage({
+  category,
+}: {
+  category: PortfolioCategory;
+}) {
+  const projects = portfolioProjects.filter((project) =>
+    project.categories.includes(category.slug),
+  );
+  const guide = disciplineGuides[category.slug];
+  return (
+    <div
+      className={`portfolio-container category-page accent-${category.accent}`}
+    >
+      <Seo
+        title={`${category.title} — James De Raja`}
+        description={category.description}
+        canonicalPath={`/${category.slug}`}
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: category.title,
+          description: category.description,
+        }}
+      />
+      <nav className="breadcrumbs" aria-label="Breadcrumb">
+        <Link to="/">Home</Link>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{category.title}</span>
+      </nav>
+      <header className="category-hero">
+        <div>
+          <p className="eyebrow">{category.eyebrow}</p>
+          <h1>{category.headline}</h1>
+          <p className="category-description">{category.description}</p>
+        </div>
+        <span className="category-symbol">
+          <CategoryIcon category={category} size={68} />
+        </span>
+      </header>
+      {category.metrics.length > 0 && (
+        <dl className="metrics-grid">
+          {category.metrics.map((metric) => (
+            <div key={metric.label}>
+              <dt>{metric.label}</dt>
+              <dd>
+                <CountUpMetric value={metric.value} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {guide && <section className="discipline-intro">
+        <div><p className="eyebrow">Behind the work</p><h2>{guide.title}</h2><p>{guide.body}</p></div>
+        <ol className="process-list">{guide.steps.map((step, i) => <li key={step}><span>0{i + 1}</span>{step}</li>)}</ol>
+      </section>}
+      <div className="editorial-layout category-narrative">
+        <ReadingGuide sections={category.sections} label="The bigger picture" />
+        <StorySections sections={category.sections} />
+      </div>
+      {projects.length > 0 && (
+        <section className="category-projects">
+          <SectionHeading
+            eyebrow={
+              category.slug === "zoho"
+                ? "Selected engineering work"
+                : "Explore the work"
+            }
+            title={
+              category.slug === "games"
+                ? "From shipped titles to what’s next."
+                : category.slug === "game-labs"
+                  ? "The experiments behind the numbers."
+                  : category.slug === "projects"
+                    ? "Pick one and poke at it."
+                    : category.slug === "college"
+                      ? "Early games. Real players."
+                      : "Inside the systems people depend on."
+            }
+          />
+          {guide && <p className="section-introduction">{guide.takeaway}</p>}
+          <div className="project-grid">
+            {projects.map((project) => (
+              <ProjectCard
+                key={project.slug}
+                project={project}
+                visual={Boolean(project.media)}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+      {category.slug === "game-labs" && (
+        <section className="experiment-section">
+          <SectionHeading
+            eyebrow="Go deeper"
+            title="Inside the lab."
+            href="/raw-data"
+            linkLabel="Raw data & captures"
+          />
+          <div className="experiment-grid">
+            {labLinks.map((lab) => (
+              <Link to={lab.href} key={lab.href}>
+                {lab.title}
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+      {category.slug === "games" && (
+        <Link to="/game-labs" className="related-banner">
+          <div>
+            <p className="eyebrow">Looking for the technical details?</p>
+            <h2>Want to see why the frames are fast? Step into Game Labs.</h2>
+          </div>
+          <ArrowRight size={26} aria-hidden="true" />
+        </Link>
+      )}
+      <ContactPanel />
+    </div>
+  );
+}

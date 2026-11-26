@@ -7,10 +7,12 @@
     "dev": "vite",
     "dev:api": "node src/server/api.js",
     "dev:full": "concurrently \"npm run dev\" \"npm run dev:api\"",
-    "build": "vite build",
-    "vercel-build": "vite build",
+    "build": "npm run sitemap && vite build",
+    "vercel-build": "npm run build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json",
+    "sitemap": "node scripts/generate-sitemap.mjs"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",

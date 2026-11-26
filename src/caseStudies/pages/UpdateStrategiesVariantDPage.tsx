@@ -107,11 +107,11 @@ export default function UpdateStrategiesVariantDPage() {
       <Seo
         title="Variant D — ECS (DOTS) | Update Strategies at Scale"
         description="Deep dive into Scene D: Unity ECS replaces MonoBehaviours entirely. Frame time drops from ~40 ms to ~9.4 ms — a 4× improvement under 10,000 enemies and maximum bullet pressure."
-        canonicalPath="https://james.alphaden.club/case-studies/update-strategies-scale/variant-d"
+        canonicalPath="https://jamesderaja.com/case-studies/update-strategies-scale/variant-d"
         ogType="article"
       />
 
-      <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
         {/* Back nav */}
         <div className="mb-8 flex items-center gap-2 text-sm text-slate-500">
           <Link to={PARENT} className="hover:text-neon transition-colors">
@@ -372,7 +372,7 @@ export default function UpdateStrategiesVariantDPage() {
             </svg>
           </Link>
         </nav>
-      </main>
+      </div>
     </div>
   );
 }

@@ -22,14 +22,14 @@ export function Seo({
   canonicalPath,
   ogTitle,
   ogDescription,
-  ogImage = '/og-image.png',
+  ogImage = '/og-image.png?v=2',
   ogType = 'website',
   twitterTitle,
   twitterDescription,
   noindex = false,
   structuredData,
 }: SEOProps) {
-  const siteUrl = 'https://james.alphaden.club';
+  const siteUrl = 'https://jamesderaja.com';
   const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
   const resolvedOgTitle = ogTitle ?? title;
   const resolvedOgDescription = ogDescription ?? description;
@@ -40,8 +40,8 @@ export function Seo({
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: 'James De Raja',
-    jobTitle: 'Senior Performance Engineer — Unity, XR, Distributed Systems',
-    url: 'https://james.alphaden.club',
+    jobTitle: 'Member Leadership Staff',
+    url: 'https://jamesderaja.com',
     email: 'jamesderaja@gmail.com',
     address: {
       '@type': 'PostalAddress',
@@ -52,21 +52,7 @@ export function Seo({
       'https://github.com/JamesDeRaja',
       'https://www.linkedin.com/in/james-de-raja/',
     ],
-    knowsAbout: [
-      'XR Performance Engineering',
-      'Unity XR Optimization',
-      'OpenXR Stereo Rendering',
-      'Meta Quest Performance',
-      'GPU/CPU Bottleneck Analysis',
-      'Frame Pacing and Frame Timing',
-      'MSAA Bandwidth Optimization',
-      'Overdraw Reduction',
-      'Unity 6 URP',
-      'Real-Time Rendering',
-      'Mobile Game Performance',
-      'GPU Instancing',
-      'Deterministic Profiling Workflows',
-    ],
+    knowsAbout: ['Java', 'Distributed Systems', 'REST APIs', 'Integration Platforms', 'Production Reliability', 'Unity', 'Mobile Game Development', 'XR Rendering', 'Performance Engineering', 'AI Applications'],
   };
 
   const schemas = structuredData

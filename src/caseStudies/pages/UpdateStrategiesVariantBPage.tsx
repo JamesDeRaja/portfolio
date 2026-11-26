@@ -74,11 +74,11 @@ export default function UpdateStrategiesVariantBPage() {
       <Seo
         title="Variant B — Per-Object Update | Update Strategies at Scale"
         description="Deep dive into Scene B: 10,000 MonoBehaviour Update calls, 8.62 ms ScriptRunBehaviourUpdate, and why per-object update does not scale in Unity."
-        canonicalPath="https://james.alphaden.club/case-studies/update-strategies-scale/variant-b"
+        canonicalPath="https://jamesderaja.com/case-studies/update-strategies-scale/variant-b"
         ogType="article"
       />
 
-      <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
         {/* Back nav */}
         <div className="mb-8 flex items-center gap-2 text-sm text-slate-500">
           <Link to={PARENT} className="hover:text-neon transition-colors">
@@ -322,7 +322,7 @@ export default function UpdateStrategiesVariantBPage() {
             </svg>
           </Link>
         </nav>
-      </main>
+      </div>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
 import { ArrowRight, Mail, FileText, ExternalLink } from 'lucide-react';
 import BentoGrid from '../components/bento/BentoGrid';
 import BentoCard from '../components/bento/BentoCard';
@@ -6,7 +6,7 @@ import SmartLink from '../components/SmartLink';
 import CountUp from '../components/CountUp';
 import { unityGameDevYearsLabel } from '../utils/experience';
 
-const fadeUp = {
+const fadeUp: Variants = {
   hidden: { opacity: 0, y: 18 },
   visible: (i: number) => ({
     opacity: 1,

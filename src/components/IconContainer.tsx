@@ -1,4 +1,3 @@
-import React from 'react';
 
 // This is the code for the selected div element
 const IconContainer = () => {

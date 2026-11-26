@@ -62,7 +62,7 @@ export default function XRStressLabCaseStudyPage() {
       <Seo
         title="XR performance lab — Stereo rendering and overdraw analysis | James De Raja"
         description="A Unity XR performance study measuring stereo rendering cost, overdraw amplification, GPU frame time, MSAA impact, and rendering bottlenecks under controlled stress."
-        canonicalPath="https://james.alphaden.club/case-studies/xr-stress-lab"
+        canonicalPath="https://jamesderaja.com/case-studies/xr-stress-lab"
         ogType="article"
         structuredData={{
           '@context': 'https://schema.org',
@@ -76,10 +76,10 @@ export default function XRStressLabCaseStudyPage() {
         }}
       />
 
-      <main className="relative z-10 mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
         <PageHero
-          backHref="/"
-          backLabel="Back to Portfolio"
+          backHref="/game-labs"
+          backLabel="Back to Game Labs"
           category="Case Study"
           title="XR Performance Stress Lab"
           subtitle="Profiler-led XR Rendering Analysis"
@@ -398,7 +398,7 @@ export default function XRStressLabCaseStudyPage() {
           </motion.div>
 
         </div>
-      </main>
+      </div>
     </div>
   );
 }

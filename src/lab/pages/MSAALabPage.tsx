@@ -5,11 +5,11 @@ import { Seo } from '../../components/Seo';
 export default function MSAALabPage() {
   return (
     <div className="min-h-screen bg-void-950">
-    <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
       <Seo
         title="MSAA Scaling Lab — James De Raja"
         description="MSAA scaling lab measuring GPU bandwidth amplification and frame-time impact across anti-aliasing levels in controlled Unity scenes."
-        canonicalPath="https://james.alphaden.club/lab/msaa"
+        canonicalPath="https://jamesderaja.com/lab/msaa"
         ogType="article"
         structuredData={{
           '@context': 'https://schema.org',
@@ -60,7 +60,7 @@ export default function MSAALabPage() {
         <h2 className="text-xl font-semibold text-white">Evidence</h2>
         <p className="text-slate-300">Profiler capture set pending publication for this experiment path.</p>
       </section>
-    </main>
+    </div>
     </div>
   );
 }

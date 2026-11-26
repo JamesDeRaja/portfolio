@@ -157,7 +157,7 @@ export default function UpdateStrategiesCaseStudyPage() {
       <Seo
         title="Update strategies at scale — Unity Update, manager and ECS benchmark | James De Raja"
         description="A Unity performance benchmark comparing per-object Update, centralized manager execution, and ECS architecture under large-scale enemy and projectile simulation."
-        canonicalPath="https://james.alphaden.club/case-studies/update-strategies-scale"
+        canonicalPath="https://jamesderaja.com/case-studies/update-strategies-scale"
         ogType="article"
         structuredData={{
           '@context': 'https://schema.org',
@@ -170,10 +170,10 @@ export default function UpdateStrategiesCaseStudyPage() {
         }}
       />
 
-      <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
         <PageHero
-          backHref="/"
-          backLabel="Back to Portfolio"
+          backHref="/game-labs"
+          backLabel="Back to Game Labs"
           category="Case Study"
           title="Update Strategies at Scale"
           subtitle="10,000 Entities — MonoBehaviour vs Manager vs ECS"
@@ -421,7 +421,7 @@ export default function UpdateStrategiesCaseStudyPage() {
             </svg>
           </a>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

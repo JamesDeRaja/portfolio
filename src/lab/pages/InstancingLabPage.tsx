@@ -5,11 +5,11 @@ import { Seo } from '../../components/Seo';
 export default function InstancingLabPage() {
   return (
     <div className="min-h-screen bg-void-950">
-    <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
       <Seo
         title="Instancing Lab — James De Raja"
         description="Instancing lab comparing draw submission overhead and CPU render-thread savings between instanced and non-instanced scenes."
-        canonicalPath="https://james.alphaden.club/lab/instancing"
+        canonicalPath="https://jamesderaja.com/lab/instancing"
         ogType="article"
         structuredData={{
           '@context': 'https://schema.org',
@@ -45,7 +45,7 @@ export default function InstancingLabPage() {
         <h2 className="text-xl font-semibold text-white">Evidence</h2>
         <p className="text-slate-300">Capture export is being normalized for publication.</p>
       </section>
-    </main>
+    </div>
     </div>
   );
 }
