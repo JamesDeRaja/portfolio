@@ -1,3 +1,5 @@
+import { collectionBanners } from "../data/collectionBanners";
+import ProjectShowcase from "../components/ProjectShowcase";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import {
@@ -19,10 +21,27 @@ export default function CategoryPage({
 }: {
   category: PortfolioCategory;
 }) {
+  const showcaseFirst = category.slug === "projects" || category.slug === "games";
   const projects = portfolioProjects.filter((project) =>
     project.categories.includes(category.slug),
+  ).map((project) =>
+    showcaseFirst && collectionBanners[project.slug]
+      ? { ...project, media: collectionBanners[project.slug] }
+      : project,
   );
   const guide = disciplineGuides[category.slug];
+  const metrics = category.metrics.length > 0 && (
+        <dl className="metrics-grid">
+          {category.metrics.map((metric) => (
+            <div key={metric.label}>
+              <dt>{metric.label}</dt>
+              <dd>
+                <CountUpMetric value={metric.value} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      );
   return (
     <div
       className={`portfolio-container category-page accent-${category.accent}`}
@@ -43,7 +62,7 @@ export default function CategoryPage({
         <span aria-hidden="true">/</span>
         <span aria-current="page">{category.title}</span>
       </nav>
-      <header className="category-hero">
+      {showcaseFirst ? <ProjectShowcase projects={projects} /> : <header className="category-hero">
         <div>
           <p className="eyebrow">{category.eyebrow}</p>
           <h1>{category.headline}</h1>
@@ -52,19 +71,9 @@ export default function CategoryPage({
         <span className="category-symbol">
           <CategoryIcon category={category} size={68} />
         </span>
-      </header>
-      {category.metrics.length > 0 && (
-        <dl className="metrics-grid">
-          {category.metrics.map((metric) => (
-            <div key={metric.label}>
-              <dt>{metric.label}</dt>
-              <dd>
-                <CountUpMetric value={metric.value} />
-              </dd>
-            </div>
-          ))}
-        </dl>
-      )}
+      </header>}
+      {!showcaseFirst && metrics}
+      {!showcaseFirst && <>
       {guide && <section className="discipline-intro">
         <div><p className="eyebrow">Behind the work</p><h2>{guide.title}</h2><p>{guide.body}</p></div>
         <ol className="process-list">{guide.steps.map((step, i) => <li key={step}><span>0{i + 1}</span>{step}</li>)}</ol>
@@ -73,8 +82,9 @@ export default function CategoryPage({
         <ReadingGuide sections={category.sections} label="The bigger picture" />
         <StorySections sections={category.sections} />
       </div>
+      </>}
       {projects.length > 0 && (
-        <section className="category-projects">
+        <section className="category-projects" id="project-collection">
           <SectionHeading
             eyebrow={
               category.slug === "zoho"
@@ -87,7 +97,7 @@ export default function CategoryPage({
                 : category.slug === "game-labs"
                   ? "The experiments behind the numbers."
                   : category.slug === "projects"
-                    ? "Pick one and poke at it."
+                    ? "Keep discovering."
                     : category.slug === "college"
                       ? "Early games. Real players."
                       : "Inside the systems people depend on."
@@ -105,6 +115,17 @@ export default function CategoryPage({
           </div>
         </section>
       )}
+      {showcaseFirst && metrics}
+      {showcaseFirst && <>
+      {guide && <section className="discipline-intro">
+        <div><p className="eyebrow">Behind the work</p><h2>{guide.title}</h2><p>{guide.body}</p></div>
+        <ol className="process-list">{guide.steps.map((step, i) => <li key={step}><span>0{i + 1}</span>{step}</li>)}</ol>
+      </section>}
+      <div className="editorial-layout category-narrative">
+        <ReadingGuide sections={category.sections} label="The bigger picture" />
+        <StorySections sections={category.sections} />
+      </div>
+      </>}
       {category.slug === "game-labs" && (
         <section className="experiment-section">
           <SectionHeading

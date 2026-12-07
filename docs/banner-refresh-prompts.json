@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-06",
+  "generator": "Built-in image_gen",
+  "purpose": "Promotional concept illustrations; actual gameplay captures remain in project galleries.",
+  "prompts": [
+    {
+      "slug": "chess-mosaic",
+      "prompt": "Use case: ads-marketing. Create a landscape 16:9 game promotional banner for Chess Mosaic, a browser chess painting puzzle. Huge readable title \"CHESS MOSAIC\", short challenge \"CAN YOU PAINT EVERY TILE?\" Show an exciting closeup of irregular rounded ivory puzzle tiles, coral knight and sage king sticker-style pieces, vivid coral knight-move paint splashes and green king neighboring paint tiles, one last blank tile glowing with a question mark. Warm ivory, saturated coral mint lilac, playful crisp polished game key art, dynamic diagonal composition, bold dimensional title upper left, board right. Make the puzzle challenge instantly inviting at small size. No conventional chessboard, no fake play button, no claims or scores. Promotional illustration, not screenshot."
+    }
+  ]
+}

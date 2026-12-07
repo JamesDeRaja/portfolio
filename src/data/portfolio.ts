@@ -150,14 +150,14 @@ export const categories: PortfolioCategory[] = [
   },
   {
     slug: "projects",
-    title: "AI & Side Projects",
+    title: "Games & Side Projects",
     shortTitle: "Projects",
     icon: "projects",
     accent: "purple",
     eyebrow: "04 / Independent explorations",
-    headline: "Small tools, odd games, and questions I couldn’t leave alone.",
+    headline: "Find your next game. Discover something different.",
     description:
-      "Side projects are where I chase one question all the way down. Some are polished, some are still taking shape, and several you can try right here in the browser before reading a word.",
+      "Came here from one of my games? There’s more to discover. Pick a game, try a useful tool, or explore an experiment — all in one place.",
     summary:
       "AI applications, useful tools, Pocket Shuffle Chess, and independent experiments.",
     metrics: [],
@@ -215,6 +215,25 @@ export const categories: PortfolioCategory[] = [
 ];
 
 export const portfolioProjects: PortfolioProject[] = [
+  {
+    slug: "castlewar",
+    title: "CastleWar",
+    summary: "Build your own toy-brick castle, command tiny defenders, and blast through enemy forts in a free 3D castle-building and siege browser game.",
+    categories: ["projects", "games"],
+    tags: ["Browser game", "Castle building", "Siege"],
+    status: "Released",
+    featured: true,
+    media: {
+      src: "/images/projects/castlewar-banner.jpg",
+      alt: "CastleWar: blue toy soldiers launch a rocket at a pink brick castle beneath the words Build. Aim. Boom!",
+      caption: "Build. Aim. Boom!",
+    },
+    links: [{ label: "Play CastleWar", href: "https://castlewar.jamesderaja.com/" }],
+    sections: [{
+      title: "Build. Aim. Boom!",
+      body: "Build a toy-brick castle, command your defenders, and take aim at enemy forts. Play CastleWar for free in your browser, then explore more games and experiments in the project collection.",
+    }],
+  },
   {
     slug: "zoho-creator-reliability",
     media: { src: "/images/projects/zoho-creator-reliability.svg", alt: "Production fault isolation and reported 70–85% system load reduction", caption: "Reported result · illustrative load profile" },

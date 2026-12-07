@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-06",
+  "generator": "Built-in image_gen",
+  "scope": "Only Pocket Shuffle Chess and Sneaky Warrior R&D collection banners on /projects and /games",
+  "prompts": [
+    {
+      "slug": "chess",
+      "refs": [
+        "/Users/jamesderaja/Documents/ChatGPT/Portfolio/public/images/games/pocket-shuffle.png",
+        "/Users/jamesderaja/Documents/ChatGPT/Portfolio/public/images/games/pocket-shuffle-gameplay.png"
+      ],
+      "prompt": "Use case: ads-marketing. Create a beautiful landscape 16:9 promotional banner for Pocket Shuffle Chess, based VERY CLOSELY on these two actual game references. Image 1 is official existing branding reference, image 2 is actual gameplay and the strict piece-style reference. Preserve the warm creamy ivory background, soft sage/mint rounded tiles, charcoal friendly rounded typography, cute FLAT illustrated ivory and charcoal chess pieces with black outlines, tiny smiling faces and pink cheeks. This is a cozy playful browser game, never a luxury realistic chess set. Make it feel amazing through superb composition, clear visual hierarchy, crisp joyful illustration, satisfying soft shadows and a few tasteful mint/coral sparkles. Left third: large friendly rounded title exactly \"Pocket Shuffle Chess\", navy and leafy green lettering like reference 1, small crown cue. Below title a concise readable hook \"Small board. Fresh challenge.\" Right two thirds: feature a complete board with EXACTLY FIVE COLUMNS AND SIX ROWS of rounded alternating ivory and sage tiles, camera nearly front-facing like actual game screenshot, cute sticker pieces from image 2 on the tiles. Show shuffled back ranks and a few pawns, one soft butter-yellow highlighted move tile to invite interaction. Full board visible, all 30 cells countable. Match actual pieces faithfully: soft hand-drawn sticker look, simple cartoon faces, not 3D realistic figurines. Comfortable generous margins; promotional image rather than mock website, no CTA buttons, no fake score, no shiny gold, no marble, no neon, no photorealism. Keep the game's welcoming calm personality while making strong thumbnail key art."
+    },
+    {
+      "slug": "sneaky-warrior-next",
+      "refs": [
+        "/Users/jamesderaja/Documents/ChatGPT/Portfolio/public/images/projects/sneaky-warrior-3d-promo-v4.webp"
+      ],
+      "prompt": "Use case: ads-marketing / style-transfer. Create a landscape 16:9 Sneaky Warrior R&D banner as an intriguing BLUEPRINT STUDY of the attached Sneaky Warrior illustration. Input is a reference for the sneaky ninja character, patrolling guards, walls, crates and stealth vision cones, not an edit target to preserve colors. Transform the entire scene into an elegant technical blueprint on deep Prussian-blue drafting paper, fine luminous cyan and ivory technical linework, subtle grid, orthographic cutaway/isometric plan of that same stealth world. Large outlined wireframe ninja with tied headband at left, a clean cutaway maze/corridor study at right showing guards, outlined sight cones, dotted stealth route and architectural wall cross sections; small character turnaround sketch and exploded wireframe crate inset. Everything feels like getting an exclusive look inside how this game is studied and built. All subjects blueprint linework, no fully rendered colorful character, no cinematic 3D scene. Strong focal silhouettes, beautiful precise drawing, cyan with restrained amber route accents. Big readable technical title exactly \"SNEAKY WARRIOR / R&D\". Secondary exact text \"INSIDE THE STEALTH SYSTEM\". Small stamp \"IN DEVELOPMENT\". Tiny diagram labels only \"SIGHT LINES\", \"PATH STUDY\", \"SCENE BREAKDOWN\". Do not show fabricated performance numbers, profiler readings or actual implementation claims. This is conceptual technical key art, not a real engineering screenshot. Keep clean readable typography and rich drafting detail with balanced empty space; precise, premium, exciting sneak peek."
+    }
+  ]
+}
