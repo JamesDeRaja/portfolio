@@ -150,16 +150,16 @@ export const categories: PortfolioCategory[] = [
   },
   {
     slug: "projects",
-    title: "Games & Side Projects",
+    title: "Projects",
     shortTitle: "Projects",
     icon: "projects",
     accent: "purple",
     eyebrow: "04 / Independent explorations",
-    headline: "Find your next game. Discover something different.",
+    headline: "Browser tools, apps, and experiments.",
     description:
-      "Came here from one of my games? There’s more to discover. Pick a game, try a useful tool, or explore an experiment — all in one place.",
+      "Turn a file into printable data, personalize a meme, or explore how a layout adapts to the space it has.",
     summary:
-      "AI applications, useful tools, Pocket Shuffle Chess, and independent experiments.",
+      "Browser utilities, AI applications, and interactive experiments.",
     metrics: [],
     sections: [
       {
@@ -167,12 +167,12 @@ export const categories: PortfolioCategory[] = [
         body: "FormTime Machine explores a deliberately browser-local utility: capture supported form state, organize versions, and restore a draft with a report of skipped fields. JSON backup provides an explicit export path. Its project page explains the storage boundary and the limits of restoring changing web pages.",
       },
       {
-        title: "Make a simulation inspectable.",
-        body: "Pocket Shuffle Chess uses reproducible starting positions on a compact board. Bonkadoodle uses seeded randomness and a fixed simulation step for its auto-battler. Both connect a playable experience to a concrete engineering question: what needs to stay consistent when the player, the starting state, or the display cadence changes?",
+        title: "Turn a file into something you can print.",
+        body: "PaperDrive encodes a file as a printable black-and-white image and decodes it back into the original file in your browser.",
       },
       {
         title: "Use AI where an explanation helps.",
-        body: "MatchAI explores onboarding and generated compatibility explanations. Its public repository is the artifact to inspect. The project is an exploration of product behavior, not a claim of validated matching accuracy. The calculator and browser games offer other ways to try the work directly, without treating every side project as an AI application.",
+        body: "MatchAI explores onboarding and generated compatibility explanations. Its public repository is the artifact to inspect. The project is an exploration of product behavior, not a claim of validated matching accuracy.",
       },
     ],
   },
@@ -219,7 +219,7 @@ export const portfolioProjects: PortfolioProject[] = [
     slug: "castlewar",
     title: "CastleWar",
     summary: "Build your own toy-brick castle, command tiny defenders, and blast through enemy forts in a free 3D castle-building and siege browser game.",
-    categories: ["projects", "games"],
+    categories: ["games"],
     tags: ["Browser game", "Castle building", "Siege"],
     status: "Released",
     featured: true,
@@ -329,7 +329,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "Pocket Shuffle Chess",
     summary:
       "A live browser chess game on a compact 5×6 board, with shuffled starting positions, daily setups, AI practice, and online play.",
-    categories: ["games", "projects"],
+    categories: ["games"],
     tags: ["Browser game", "5×6 chess", "Multiplayer"],
     status: "Released",
     current: true,
@@ -371,7 +371,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "Chess Mosaic",
     summary:
       "A chess painting puzzle: place every piece, paint every tile, and keep rival colours from capturing each other.",
-    categories: ["games", "projects"],
+    categories: ["games"],
     tags: ["Browser game", "Chess", "Logic puzzles"],
     status: "Released",
     media: {
@@ -398,7 +398,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "Wrecksite 3D",
     summary:
       "Turn any website into a destructible 3D voxel tower. Blast through pages, evolve your weapons, collect coins, and find hidden treasure.",
-    categories: ["projects"],
+    categories: ["games"],
     tags: ["Browser game", "3D voxels", "Destruction"],
     status: "Released",
     media: {
@@ -708,7 +708,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "Switch Gremlin",
     summary:
       "A browser game with one deceptively simple goal: turn every switch on while the gremlin inside has other plans.",
-    categories: ["projects"],
+    categories: ["games"],
     tags: ["Browser game", "Switches", "Mischief"],
     status: "Released",
     media: {
@@ -726,6 +726,50 @@ export const portfolioProjects: PortfolioProject[] = [
       {
         title: "One box. Every switch on.",
         body: "Switch Gremlin turns a box of switches into a playful challenge. The objective is to turn them all on, but the gremlin inside interferes with your progress. Open the live game to try it in your browser.",
+      },
+    ],
+  },
+  {
+    slug: "memedna",
+    media: {
+      src: "/images/projects/memedna-banner.webp",
+      alt: "A fan of illustrated meme cards with cartoon reaction faces and swipe arrows",
+      caption: "Illustration of the swipeable meme deck",
+    },
+    title: "MemeDNA",
+    summary:
+      "Put a friend's name in a meme, swipe through the deck, and share your favorites.",
+    categories: ["projects"],
+    tags: ["Browser tool", "Personalized memes", "Social sharing"],
+    links: [
+      { label: "Open MemeDNA", href: "https://memedna.jamesderaja.com" },
+    ],
+    sections: [
+      {
+        title: "Put anyone in a meme.",
+        body: "Type a name to personalize the memes and add friends if you want to include more people. Swipe left for the next meme or right to share. The deck supports English, Hinglish, Hindi, and Tamil.",
+      },
+    ],
+  },
+  {
+    slug: "paperdrive",
+    media: {
+      src: "/images/projects/paperdrive-banner.webp",
+      alt: "Blue arrows connect a digital file icon and a sheet of paper printed with a black-and-white pixel grid",
+      caption: "Illustration of the file-to-paper round trip",
+    },
+    title: "PaperDrive",
+    summary:
+      "Turn a file into a printable black-and-white image and recover the exact original file in your browser.",
+    categories: ["projects"],
+    tags: ["Browser tool", "File encoding", "Local processing"],
+    links: [
+      { label: "Open PaperDrive", href: "https://paperdrive.jamesderaja.com" },
+    ],
+    sections: [
+      {
+        title: "Store a file on paper.",
+        body: "Convert a file into a black-and-white image you can save or print. PaperDrive can decode the image back into the original file, with both steps running entirely in your browser.",
       },
     ],
   },
@@ -816,7 +860,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "Bonkadoodle",
     summary:
       "A browser army auto-battler built with TypeScript, React, and Canvas 2D. Recruit, merge, and send a squad into battle.",
-    categories: ["games", "projects"],
+    categories: ["games"],
     tags: ["TypeScript", "React", "Canvas 2D"],
     current: true,
     links: [

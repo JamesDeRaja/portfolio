@@ -21,11 +21,12 @@ export default function CategoryPage({
 }: {
   category: PortfolioCategory;
 }) {
-  const showcaseFirst = category.slug === "projects" || category.slug === "games";
+  const isGames = category.slug === "games";
+  const collectionFirst = isGames || category.slug === "projects";
   const projects = portfolioProjects.filter((project) =>
     project.categories.includes(category.slug),
   ).map((project) =>
-    showcaseFirst && collectionBanners[project.slug]
+    collectionFirst && collectionBanners[project.slug]
       ? { ...project, media: collectionBanners[project.slug] }
       : project,
   );
@@ -62,7 +63,7 @@ export default function CategoryPage({
         <span aria-hidden="true">/</span>
         <span aria-current="page">{category.title}</span>
       </nav>
-      {showcaseFirst ? <ProjectShowcase projects={projects} /> : <header className="category-hero">
+      {isGames ? <ProjectShowcase projects={projects} /> : <header className="category-hero">
         <div>
           <p className="eyebrow">{category.eyebrow}</p>
           <h1>{category.headline}</h1>
@@ -72,8 +73,8 @@ export default function CategoryPage({
           <CategoryIcon category={category} size={68} />
         </span>
       </header>}
-      {!showcaseFirst && metrics}
-      {!showcaseFirst && <>
+      {!collectionFirst && metrics}
+      {!collectionFirst && <>
       {guide && <section className="discipline-intro">
         <div><p className="eyebrow">Behind the work</p><h2>{guide.title}</h2><p>{guide.body}</p></div>
         <ol className="process-list">{guide.steps.map((step, i) => <li key={step}><span>0{i + 1}</span>{step}</li>)}</ol>
@@ -97,7 +98,7 @@ export default function CategoryPage({
                 : category.slug === "game-labs"
                   ? "The experiments behind the numbers."
                   : category.slug === "projects"
-                    ? "Keep discovering."
+                    ? "Explore the projects."
                     : category.slug === "college"
                       ? "Early games. Real players."
                       : "Inside the systems people depend on."
@@ -115,8 +116,8 @@ export default function CategoryPage({
           </div>
         </section>
       )}
-      {showcaseFirst && metrics}
-      {showcaseFirst && <>
+      {collectionFirst && metrics}
+      {collectionFirst && <>
       {guide && <section className="discipline-intro">
         <div><p className="eyebrow">Behind the work</p><h2>{guide.title}</h2><p>{guide.body}</p></div>
         <ol className="process-list">{guide.steps.map((step, i) => <li key={step}><span>0{i + 1}</span>{step}</li>)}</ol>

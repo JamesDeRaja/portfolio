@@ -5,7 +5,7 @@ import type { PortfolioProject } from "../types";
 import { projectHref } from "../data/portfolio";
 
 export default function ProjectShowcase({ projects }: { projects: PortfolioProject[] }) {
-  const games = projects.filter((project) => project.media && (project.categories.includes("games") || project.tags.includes("Browser game")));
+  const games = projects.filter((project) => project.media && project.categories.includes("games"));
   const [selectedSlug, setSelectedSlug] = useState("castlewar");
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -42,7 +42,7 @@ export default function ProjectShowcase({ projects }: { projects: PortfolioProje
   return (
     <section className="discovery-showcase" aria-labelledby="discovery-title" aria-roledescription="carousel">
       <header className="discovery-heading">
-        <div><p className="eyebrow">James De Raja / Games & discoveries</p><h1 id="discovery-title">Find your next favourite.</h1></div>
+        <div><p className="eyebrow">James De Raja / Games</p><h1 id="discovery-title">Find your next favourite.</h1></div>
         <p>A little strategy. A little chaos. A whole lot to play.</p>
       </header>
       <div className="discovery-stage" onMouseEnter={() => { if (window.matchMedia("(hover: hover)").matches) setHovered(true); }} onMouseLeave={() => setHovered(false)} onFocusCapture={(event) => setFocused(event.target.matches(":focus-visible"))} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>
@@ -72,7 +72,7 @@ export default function ProjectShowcase({ projects }: { projects: PortfolioProje
           <div className="discovery-desktop-controls">{controls}</div>
         </aside>
       </div>
-      <a href="#project-collection" className="text-link discovery-browse">All games, tools & experiments <ArrowDown size={16} aria-hidden="true" /></a>
+      <a href="#project-collection" className="text-link discovery-browse">Browse all games <ArrowDown size={16} aria-hidden="true" /></a>
     </section>
   );
 }

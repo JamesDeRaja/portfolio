@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://jamesderaja.com/links</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://jamesderaja.com/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
   <url><loc>https://jamesderaja.com/raw-data</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://jamesderaja.com/case-studies/xr-stress-lab</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -41,6 +42,8 @@
   <url><loc>https://jamesderaja.com/projects/adaptive-layout-lab</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://jamesderaja.com/projects/break-the-news</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://jamesderaja.com/projects/switch-gremlin</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://jamesderaja.com/projects/memedna</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://jamesderaja.com/projects/paperdrive</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://jamesderaja.com/projects/form-time-machine</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://jamesderaja.com/projects/match-ai</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://jamesderaja.com/projects/kanji-calculator</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>

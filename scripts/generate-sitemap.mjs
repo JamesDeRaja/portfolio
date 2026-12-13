@@ -25,6 +25,11 @@ for (const project of portfolioProjects) {
     project.categories.some((slug) => !categorySlugs.has(slug))
   )
     throw new Error(`Invalid project categories: ${project.slug}`);
+  if (
+    project.categories.includes("projects") &&
+    (project.categories.includes("games") || project.tags.includes("Browser game"))
+  )
+    throw new Error(`Game listed under Projects: ${project.slug}`);
 }
 const routes = await readFile(
   new URL("../src/App.tsx", import.meta.url),

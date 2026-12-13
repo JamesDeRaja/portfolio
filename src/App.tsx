@@ -47,6 +47,7 @@ import SiteLayout from "./layouts/SiteLayout";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
 const RawDataPage = lazy(() => import("./pages/RawDataPage"));
+const LinksPage = lazy(() => import("./pages/LinksPage"));
 import CategoryPage from "./pages/CategoryPage";
 import ProjectPage from "./pages/ProjectPage";
 import { categories } from "./data/portfolio";
@@ -61,6 +62,7 @@ function App() {
       }
     >
       <Routes>
+        <Route path="/links" element={<LinksPage />} />
         <Route element={<SiteLayout />}>
           <Route path="/" element={<HomePage />} />
           {categories.map((category) => (
