@@ -7,12 +7,16 @@
     "dev": "vite",
     "dev:api": "node src/server/api.js",
     "dev:full": "concurrently \"npm run dev\" \"npm run dev:api\"",
-    "build": "npm run sitemap && vite build",
+    "build": "npm run sitemap && vite build && npm run prerender",
     "vercel-build": "npm run build",
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
-    "sitemap": "node scripts/generate-sitemap.mjs"
+    "sitemap": "node scripts/generate-sitemap.mjs",
+    "prerender": "node scripts/prerender.mjs",
+    "resume": "node scripts/generate-resume.mjs",
+    "area-art": "node scripts/generate-area-art.mjs",
+    "small-pictures": "node scripts/generate-small-pictures.mjs"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",

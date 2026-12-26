@@ -32,7 +32,7 @@ for (const project of portfolioProjects) {
     throw new Error(`Game listed under Projects: ${project.slug}`);
 }
 const routes = await readFile(
-  new URL("../src/App.tsx", import.meta.url),
+  new URL("../src/routes.tsx", import.meta.url),
   "utf8",
 );
 const staticPaths = [...routes.matchAll(/path="(\/[^"*:]*?)"/g)].map(

@@ -1,8 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import { categories, portfolioProjects, resumeHref } from "../data/portfolio";
+import { hiringProfile } from "../data/hiring";
+import ContactCard from "./ContactCard";
+import { leaveInPixels } from "../utils/pixelSwap";
 
 const navigationCategories = ["game-labs", "games", "zoho", "projects", "college"].flatMap(
   (slug) => categories.filter((category) => category.slug === slug),
@@ -10,13 +13,34 @@ const navigationCategories = ["game-labs", "games", "zoho", "projects", "college
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const { pathname } = useLocation();
+  const { pathname, key } = useLocation();
   const activeProject = portfolioProjects.find((project) => `/projects/${project.slug}` === pathname || project.detailPath === pathname);
   const { theme, toggle } = useTheme();
   const menuButton = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
+  const contactLink = useRef<HTMLAnchorElement>(null);
+  /** Where the contact card was opened from, while it is open. */
+  const [contact, setContact] = useState<[number, number] | null>(null);
+  const contactCard = useRef<HTMLDivElement>(null);
+  const dismissContact = useCallback(() => {
+    if (contact && contactCard.current) leaveInPixels(contactCard.current, contact);
+    setContact(null);
+  }, [contact]);
+  const closeContact = useCallback(() => {
+    dismissContact();
+    contactLink.current?.focus({ preventScroll: true });
+  }, [dismissContact]);
+  const toggleContact = (event: MouseEvent<HTMLElement>) => {
+    event.preventDefault();
+    const box = event.currentTarget.getBoundingClientRect();
     setOpen(false);
-  }, [pathname]);
+    if (contact) dismissContact();
+    else setContact([box.left + box.width / 2, box.bottom]);
+  };
+  // Closes along with the page it was opened on, so both leave together.
+  useLayoutEffect(() => {
+    setOpen(false);
+    setContact(null);
+  }, [key]);
   useEffect(() => {
     if (!open) return;
     const close = (event: KeyboardEvent) => {
@@ -41,22 +65,24 @@ export default function Navbar() {
           <span className="brand-name">James De Raja</span>
         </Link>
         <div className="desktop-navigation">
-          {navigationCategories.map((category) => (
-            <NavLink
-              key={category.slug}
-              to={`/${category.slug}`}
-              className={({ isActive }) =>
-                (activeProject ? activeProject.categories[0] === category.slug : isActive) ? "nav-link active" : "nav-link"
-              }
-            >
-              {category.shortTitle}
-            </NavLink>
-          ))}
+          {navigationCategories.map((category) => {
+            const active = (activeProject?.categories[0] ?? pathname.slice(1)) === category.slug;
+            return (
+              <NavLink key={category.slug} to={`/${category.slug}`} className={active ? "nav-link active" : "nav-link"}>
+                {category.shortTitle}
+                {active && <span className="nav-marker" aria-hidden="true" />}
+              </NavLink>
+            );
+          })}
         </div>
         <div className="header-actions">
           <a
+            ref={contactLink}
             className="header-contact"
-            href="mailto:jamesderaja@gmail.com?subject=Engineering%20opportunity"
+            href={hiringProfile.contactHref}
+            onClick={toggleContact}
+            aria-expanded={contact !== null}
+            data-opens-contact=""
           >
             Contact
           </a>
@@ -81,7 +107,10 @@ export default function Navbar() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-navigation"
-            onClick={() => setOpen((value) => !value)}
+            onClick={() => {
+              dismissContact();
+              setOpen((value) => !value);
+            }}
           >
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -89,18 +118,17 @@ export default function Navbar() {
       </nav>
       {open && (
         <nav
-          className="mobile-navigation portfolio-container"
+          className="mobile-navigation"
           aria-label="Mobile navigation"
           id="mobile-navigation"
         >
-          <NavLink to="/" onClick={() => setOpen(false)}>
+          <NavLink to="/">
             Home
           </NavLink>
           {navigationCategories.map((category) => (
             <NavLink
               key={category.slug}
               to={`/${category.slug}`}
-              onClick={() => setOpen(false)}
             >
               {category.title}
               <ArrowUpRight size={17} aria-hidden="true" />
@@ -110,12 +138,13 @@ export default function Navbar() {
             Resume
             <ArrowUpRight size={17} aria-hidden="true" />
           </a>
-          <a href="mailto:jamesderaja@gmail.com">
+          <a href={hiringProfile.contactHref} onClick={toggleContact} data-opens-contact="">
             Contact
             <ArrowUpRight size={17} aria-hidden="true" />
           </a>
         </nav>
       )}
+      {contact && <ContactCard card={contactCard} from={contact} onClose={closeContact} />}
     </header>
   );
 }

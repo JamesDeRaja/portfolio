@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import Reveal from '../../components/Reveal';
 import { Github, ExternalLink } from 'lucide-react';
 import SmartLink from '../../components/SmartLink';
 import MiniBars from '../../components/charts/MiniBars';
@@ -92,7 +92,7 @@ export default function XRStressLabCaseStudyPage() {
         <div className="mt-8 space-y-4">
 
           {/* Problem / Context */}
-          <motion.div {...card}>
+          <Reveal {...card}>
             <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neon/60 mb-1">Problem / Context</p>
             <h2 className="text-lg font-bold text-white mb-4">Deadline-Driven XR Frame Budgets</h2>
             <p className="text-sm text-slate-400 leading-relaxed">
@@ -101,10 +101,10 @@ export default function XRStressLabCaseStudyPage() {
               signatures (GPU fragment, bandwidth, submission, or variance) and generates evidence that can be shared as a
               mitigation playbook.
             </p>
-          </motion.div>
+          </Reveal>
 
           {/* Engineering Approach */}
-          <motion.div {...card}>
+          <Reveal {...card}>
             <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neon/60 mb-1">Engineering Approach</p>
             <h2 className="text-lg font-bold text-white mb-4">Controlled A/B Stress Methodology</h2>
             <p className="text-sm text-slate-400 leading-relaxed">
@@ -113,10 +113,10 @@ export default function XRStressLabCaseStudyPage() {
               frame time stability (variance/spikes), CPU main-thread scheduling, and GPU RenderLoop cost. Pass-level
               validation uses Frame Debugger / capture tools to confirm draw counts, blend modes, and depth behavior.
             </p>
-          </motion.div>
+          </Reveal>
 
           {/* Overdraw Investigation */}
-          <motion.div {...card}>
+          <Reveal {...card}>
             <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neon/60 mb-1">Overdraw Investigation</p>
             <h2 className="text-lg font-bold text-white mb-4">Fragment Cost from Stacked Transparent Geometry</h2>
             <p className="text-sm text-slate-400 leading-relaxed mb-4">
@@ -172,10 +172,10 @@ export default function XRStressLabCaseStudyPage() {
                 ))}
               </div>
             </div>
-          </motion.div>
+          </Reveal>
 
           {/* Measured Results */}
-          <motion.div {...card}>
+          <Reveal {...card}>
             <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neon/60 mb-1">Measured Results</p>
             <h2 className="text-lg font-bold text-white mb-4">Per-Stress-Path Delta Table</h2>
 
@@ -250,10 +250,10 @@ export default function XRStressLabCaseStudyPage() {
             <p className="mt-4 text-sm text-slate-400 leading-relaxed">
               Key measured deltas are tracked per stress path and classified by bottleneck signature: Overdraw Stress — isolated a +7.27 ms GPU cost increase in stereo rendering caused by transparent overdraw under MSAA 4×, with CPU remaining stable while GPU/render-thread pressure increased. MSAA Scaling — measured as a GPU/bandwidth amplification stress path with results tracked per MSAA step. Instancing vs Non-Instancing — measured as submission pressure across CPU and render thread contribution with draw call deltas. Frame Pacing — measured as variance and spike behavior under controlled workload changes.
             </p>
-          </motion.div>
+          </Reveal>
 
           {/* Evidence */}
-          <motion.div {...card}>
+          <Reveal {...card}>
             <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neon/60 mb-1">Evidence</p>
             <h2 className="text-lg font-bold text-white mb-4">Profiler Capture Methodology</h2>
             <p className="text-sm text-slate-400 leading-relaxed mb-3">
@@ -271,10 +271,10 @@ export default function XRStressLabCaseStudyPage() {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </Reveal>
 
           {/* Mitigation Strategy */}
-          <motion.div {...card}>
+          <Reveal {...card}>
             <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neon/60 mb-1">Mitigation Strategy</p>
             <h2 className="text-lg font-bold text-white mb-4">Bottleneck-Mapped Playbook</h2>
 
@@ -339,10 +339,10 @@ export default function XRStressLabCaseStudyPage() {
                 </ul>
               </div>
             </div>
-          </motion.div>
+          </Reveal>
 
           {/* Experiments Conducted */}
-          <motion.div {...card}>
+          <Reveal {...card}>
             <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neon/60 mb-1">Experiments Conducted</p>
             <h2 className="text-lg font-bold text-white mb-4">Lab Stress Paths</h2>
             <ul className="space-y-2">
@@ -360,10 +360,10 @@ export default function XRStressLabCaseStudyPage() {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </Reveal>
 
           {/* Links */}
-          <motion.div {...card}>
+          <Reveal {...card}>
             <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neon/60 mb-1">Links</p>
             <h2 className="text-lg font-bold text-white mb-4">Repository & Lab Pages</h2>
 
@@ -395,7 +395,7 @@ export default function XRStressLabCaseStudyPage() {
                 </Link>
               ))}
             </div>
-          </motion.div>
+          </Reveal>
 
         </div>
       </div>

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import Reveal from '../../components/Reveal';
 import { Seo } from '../../components/Seo';
 
 const BASE = '/case-studies/update-strategies';
@@ -91,7 +91,7 @@ export default function UpdateStrategiesVariantAPage() {
         </div>
 
         {/* Header */}
-        <motion.div
+        <Reveal
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
@@ -120,7 +120,7 @@ export default function UpdateStrategiesVariantAPage() {
               </span>
             ))}
           </div>
-        </motion.div>
+        </Reveal>
 
         {/* Purpose */}
         <section className="mt-10 space-y-3">
@@ -238,7 +238,7 @@ export default function UpdateStrategiesVariantAPage() {
           <h2 className="text-lg font-semibold text-white">Profiler Evidence</h2>
           <div className="space-y-6">
             {screenshots.map((shot) => (
-              <motion.div
+              <Reveal
                 key={shot.label}
                 className="space-y-2"
                 initial={{ opacity: 0, y: 12 }}
@@ -256,7 +256,7 @@ export default function UpdateStrategiesVariantAPage() {
                   <img src={shot.src} alt={shot.alt} loading="lazy" className="w-full object-cover" />
                 </a>
                 <p className="text-xs text-slate-400 leading-relaxed">{shot.caption}</p>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </section>
@@ -283,7 +283,7 @@ export default function UpdateStrategiesVariantAPage() {
           <h2 className="text-lg font-semibold text-white">What Scene A Teaches</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             {teaches.map((item) => (
-              <motion.div
+              <Reveal
                 key={item.id}
                 className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4"
                 initial={{ opacity: 0, y: 10 }}
@@ -296,7 +296,7 @@ export default function UpdateStrategiesVariantAPage() {
                   <h3 className="text-sm font-semibold text-white">{item.title}</h3>
                 </div>
                 <p className="text-xs text-slate-400 leading-relaxed pl-6">{item.body}</p>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </section>

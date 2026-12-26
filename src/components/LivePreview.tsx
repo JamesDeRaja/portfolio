@@ -1,6 +1,10 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowUpRight, Maximize2, Play, RotateCcw, X } from "lucide-react";
+import { siteUrl } from "../data/seo";
 import type { PortfolioProject } from "../types";
+import Picture from "./Picture";
+
+const neverChanges = () => () => {};
 
 export default function LivePreview({
   project,
@@ -9,17 +13,21 @@ export default function LivePreview({
 }) {
   const preview = project.preview;
   const frame = useRef<HTMLIFrameElement>(null);
-  const [active, setActive] = useState(
-    () => window.location.hash === "#live-preview",
-  );
+  const [active, setActive] = useState(false);
+  useEffect(() => {
+    if (window.location.hash === "#live-preview") setActive(true);
+  }, []);
   const [instance, setInstance] = useState(0);
   const [error, setError] = useState("");
+  // Built pages show the public address; the browser swaps in its own once loaded.
+  const base = useSyncExternalStore(neverChanges, () => window.location.origin, () => siteUrl);
   if (!preview) return null;
+  const here = new URL(base);
   const isLocal = ["localhost", "127.0.0.1", "[::1]"].includes(
-    window.location.hostname,
+    here.hostname,
   );
   const source = isLocal && preview.localSrc ? preview.localSrc : preview.src;
-  const address = new URL(source ?? preview.url, window.location.href).href;
+  const address = new URL(source ?? preview.url, here).href;
   const sandbox = preview.isolated
     ? "allow-scripts allow-downloads"
     : "allow-scripts allow-same-origin allow-forms allow-popups allow-downloads";
@@ -117,7 +125,7 @@ export default function LivePreview({
         ) : (
           <div className="preview-poster">
             {project.media && (
-              <img src={project.media.src} alt="" loading="lazy" />
+              <Picture src={project.media.src} alt="" sizes="(max-width: 760px) 92vw, 1200px" loading="lazy" />
             )}
             <div className="preview-launch">
               {source ? (

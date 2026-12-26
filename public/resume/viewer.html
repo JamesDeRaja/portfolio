@@ -38,8 +38,11 @@
       const resumeName = selectedFile === 'JamesDeRaja_Resume_Unity-Rendering-Performance.pdf' ? 'James De Raja - Unity Rendering & XR Performance Resume' : selectedFile === 'JamesDeRaja_Resume_XR-Performance-Engineer.pdf' ? 'James De Raja - XR Performance Resume' : selectedFile === 'JamesDeRaja_Resume_Software-Engineering.pdf' ? 'James De Raja - Software Engineering Resume' : 'James De Raja - Resume';
       document.title = resumeName;
 
+      const address = `/${'resume'}/${encodeURIComponent(selectedFile)}`;
       const frame = document.getElementById('resumeFrame');
-      frame.src = `/${'resume'}/${encodeURIComponent(selectedFile)}`;
+      // Phones show only the first page of a PDF inside a frame, so they open the file itself.
+      if (matchMedia('(pointer: coarse)').matches || navigator.pdfViewerEnabled === false) location.replace(address);
+      else frame.src = address;
       frame.setAttribute('title', `${resumeName} PDF`);
     </script>
   </body>

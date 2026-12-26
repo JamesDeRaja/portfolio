@@ -1,5 +1,5 @@
 import { portfolioProjects } from "../../data/portfolio";
-import { motion } from "framer-motion";
+import Reveal from "../../components/Reveal";
 import { ExternalLink } from "lucide-react";
 import SmartLink from "../../components/SmartLink";
 import { Seo } from "../../components/Seo";
@@ -26,7 +26,7 @@ export default function PublishedMobileProjectsCaseStudyPage() {
       <Seo
         title="Sneaky Warrior / Next-Gen Stealth Action R&D — James De Raja"
         description="Sneaky Warrior 3D is live on iOS, and the next iteration is a practical testbed for XR rendering, ECS-scale simulation, frame pacing, and large-scene performance research."
-        canonicalPath="https://jamesderaja.com/case-studies/published-mobile-projects"
+        canonicalPath="https://jamesderaja.com/case-studies/sneaky-warrior-3d"
         ogType="article"
         structuredData={{
           "@context": "https://schema.org",
@@ -83,7 +83,7 @@ export default function PublishedMobileProjectsCaseStudyPage() {
         </section>
         <div className="mt-8 space-y-4">
           {/* Problem / Context */}
-          <motion.div {...card}>
+          <Reveal {...card}>
             <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neon/60 mb-1">
               Problem / Context
             </p>
@@ -138,10 +138,10 @@ export default function PublishedMobileProjectsCaseStudyPage() {
               validate the next iteration without over-claiming that all R&D
               systems already exist in the live game.
             </p>
-          </motion.div>
+          </Reveal>
 
           {/* Engineering Approach */}
-          <motion.div {...card}>
+          <Reveal {...card}>
             <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neon/60 mb-1">
               Engineering Approach
             </p>
@@ -220,10 +220,10 @@ export default function PublishedMobileProjectsCaseStudyPage() {
                 </p>
               </div>
             </div>
-          </motion.div>
+          </Reveal>
 
           {/* Measured Results */}
-          <motion.div {...card}>
+          <Reveal {...card}>
             <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neon/60 mb-1">
               Measured Results
             </p>
@@ -249,10 +249,10 @@ export default function PublishedMobileProjectsCaseStudyPage() {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </Reveal>
 
           {/* Evidence */}
-          <motion.div {...card}>
+          <Reveal {...card}>
             <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neon/60 mb-1">
               Evidence
             </p>
@@ -276,10 +276,10 @@ export default function PublishedMobileProjectsCaseStudyPage() {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </Reveal>
 
           {/* Mitigation Strategy */}
-          <motion.div {...card}>
+          <Reveal {...card}>
             <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neon/60 mb-1">
               Mitigation Strategy
             </p>
@@ -347,10 +347,10 @@ export default function PublishedMobileProjectsCaseStudyPage() {
                 </ul>
               </div>
             </div>
-          </motion.div>
+          </Reveal>
 
           {/* Links */}
-          <motion.div {...card}>
+          <Reveal {...card}>
             <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neon/60 mb-1">
               Links
             </p>
@@ -373,7 +373,7 @@ export default function PublishedMobileProjectsCaseStudyPage() {
                 className="text-slate-600 group-hover:text-emerald-400 transition-colors"
               />
             </SmartLink>
-          </motion.div>
+          </Reveal>
         </div>
       </div>
     </div>

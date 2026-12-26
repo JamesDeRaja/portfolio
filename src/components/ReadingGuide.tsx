@@ -1,12 +1,17 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { PortfolioSection } from '../types';
 
 export function sectionAnchor(title: string) {
   return `story-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')}`;
 }
 
+/** How long the page may take to get to a picked section. */
+const PICK_MS = 1500;
+
 export function ReadingGuide({ sections, label = 'On this page' }: { sections: PortfolioSection[]; label?: string }) {
   const [active, setActive] = useState(-1);
+  // The section just picked stays marked, even one too near the end to reach the top of the screen.
+  const picked = useRef(-Infinity);
   const ids = sections.map((section) => sectionAnchor(section.title)).join('|');
 
   // Highlight the section currently being read.
@@ -16,7 +21,7 @@ export function ReadingGuide({ sections, label = 'On this page' }: { sections: P
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) setActive(targets.indexOf(entry.target as HTMLElement));
+          if (entry.isIntersecting && performance.now() - picked.current > PICK_MS) setActive(targets.indexOf(entry.target as HTMLElement));
         }
       },
       { rootMargin: '-30% 0px -60% 0px' },
@@ -36,7 +41,13 @@ export function ReadingGuide({ sections, label = 'On this page' }: { sections: P
       <ol>
         {sections.map((section, index) => (
           <li key={section.title} className={index === active ? 'active' : index < active ? 'read' : undefined}>
-            <a href={`#${sectionAnchor(section.title)}`} aria-current={index === active ? 'true' : undefined}>
+            <a
+              href={`#${sectionAnchor(section.title)}`}
+              onClick={() => {
+                picked.current = performance.now();
+                setActive(index);
+              }}
+              aria-current={index === active ? 'true' : undefined}>
               <span>{String(index + 1).padStart(2, '0')}</span>{section.title}
             </a>
           </li>

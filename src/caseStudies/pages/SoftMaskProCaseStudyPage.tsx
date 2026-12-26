@@ -1,11 +1,11 @@
-import { motion } from 'framer-motion';
+import Reveal from '../../components/Reveal';
 import { Github, ExternalLink } from 'lucide-react';
 import { Seo } from '../../components/Seo';
 import PageHero from '../../components/PageHero';
 
 function SectionCard({ label, title, children }: { label: string; title: string; children: React.ReactNode }) {
   return (
-    <motion.div
+    <Reveal
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
@@ -15,7 +15,7 @@ function SectionCard({ label, title, children }: { label: string; title: string;
       <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neon/60 mb-1">{label}</p>
       <h2 className="text-lg font-bold text-white mb-4">{title}</h2>
       {children}
-    </motion.div>
+    </Reveal>
   );
 }
 
@@ -29,7 +29,7 @@ function ScenarioCard({
   children: React.ReactNode;
 }) {
   return (
-    <motion.div
+    <Reveal
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
@@ -43,7 +43,7 @@ function ScenarioCard({
         <span className="text-sm font-semibold text-white">{heading}</span>
       </div>
       {children}
-    </motion.div>
+    </Reveal>
   );
 }
 
@@ -307,7 +307,7 @@ export default function SoftMaskProCaseStudyPage() {
           </SectionCard>
 
           {/* Links */}
-          <motion.div
+          <Reveal
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
@@ -330,7 +330,7 @@ export default function SoftMaskProCaseStudyPage() {
               </div>
               <ExternalLink size={12} className="text-slate-600 group-hover:text-neon transition-colors" />
             </a>
-          </motion.div>
+          </Reveal>
         </div>
       </div>
     </div>

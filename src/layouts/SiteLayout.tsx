@@ -1,9 +1,9 @@
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { Link, Outlet, useLocation, useNavigationType } from "react-router-dom";
 import { MeasurementContext, UpNext } from "../components/Portfolio";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { ScrollProgress, useScrollReveal, useSpotlight } from "../components/Motion";
+import { ScrollProgress, usePixelForming, useSpotlight } from "../components/Motion";
 import { categories, portfolioProjects } from "../data/portfolio";
 
 export default function SiteLayout() {
@@ -11,7 +11,8 @@ export default function SiteLayout() {
   const navigationType = useNavigationType();
   const positions = useRef(new Map<string, number>());
   const main = useRef<HTMLElement>(null);
-  useScrollReveal(location.pathname);
+  const pixels = useRef<HTMLDivElement>(null);
+  usePixelForming(location.pathname, pixels);
   useSpotlight();
   const isLegacy =
     location.pathname.startsWith("/lab/") ||
@@ -25,9 +26,22 @@ export default function SiteLayout() {
   const category = categories.find(
     (item) => item.slug === (project?.categories[0] ?? "game-labs"),
   );
+  // Read as it happens: by the time a page is taken down, the browser has already moved.
+  const scrolled = useRef(0);
+  const placed = useRef<string>();
+  useEffect(() => {
+    const onScroll = () => {
+      scrolled.current = window.scrollY;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   useLayoutEffect(() => {
-    const key = location.key;
-    const frame = requestAnimationFrame(() => {
+    const { key, pathname } = location;
+    // Links within a page glide, unless a ripple is already taking them there; a new page is simply there.
+    const behavior = placed.current === pathname && !("rippling" in document.documentElement.dataset) ? "auto" : "instant";
+    const place = (): HTMLElement | null => {
       const aliases: Record<string, string> = {
         writing: "explore",
         "tech-focus": "explore",
@@ -39,21 +53,30 @@ export default function SiteLayout() {
       const target = hash
         ? (document.getElementById(hash) ?? document.getElementById(aliases[hash] ?? hash))
         : null;
-      if (target) target.scrollIntoView();
+      if (target) target.scrollIntoView({ behavior });
       else
         window.scrollTo({
           top: navigationType === "POP" ? (positions.current.get(key) ?? 0) : 0,
           behavior: "instant",
         });
-      if (navigationType !== "POP")
-        main.current?.focus({ preventScroll: true });
+      return target;
+    };
+    // At once, so the new page is never seen in the wrong place, then again when it is laid out.
+    place();
+    const frame = requestAnimationFrame(() => {
+      const target = place();
+      if (navigationType === "POP") return;
+      // The keyboard carries on from wherever the link led.
+      if (target && !target.hasAttribute("tabindex")) target.tabIndex = -1;
+      (target ?? main.current)?.focus({ preventScroll: true });
     });
+    placed.current = pathname;
     const savedPositions = positions.current;
     return () => {
-      savedPositions.set(key, window.scrollY);
+      savedPositions.set(key, scrolled.current);
       cancelAnimationFrame(frame);
     };
-  }, [location.key, location.hash, navigationType]);
+  }, [location, navigationType]);
   return (
     <div className="site-shell">
       <a href="#main" className="skip-link">
@@ -96,6 +119,7 @@ export default function SiteLayout() {
         )}
       </main>
       <Footer />
+      <div ref={pixels} className="pixel-layer" aria-hidden="true" />
     </div>
   );
 }

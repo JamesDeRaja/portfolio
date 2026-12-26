@@ -6,6 +6,17 @@ export const hiringProfile = {
   email: "jamesderaja@gmail.com",
   contactHref:
     "mailto:jamesderaja@gmail.com?subject=Engineering%20opportunity%20%E2%80%94%20James%20De%20Raja",
+  contactOptions: [
+    {
+      label: "Open my mail app",
+      href: "mailto:jamesderaja@gmail.com?subject=Engineering%20opportunity%20%E2%80%94%20James%20De%20Raja",
+    },
+    {
+      label: "Write in Gmail",
+      href: "https://mail.google.com/mail/?view=cm&fs=1&to=jamesderaja@gmail.com&su=Engineering%20opportunity%20%E2%80%94%20James%20De%20Raja",
+    },
+    { label: "Message on LinkedIn", href: "https://www.linkedin.com/in/james-de-raja/" },
+  ],
   summary:
     "Software engineer at Zoho since 2017, building Java-based integration platforms and distributed systems under production reliability constraints. Experience spans workflows handling millions of daily executions, widely used integrations, fault isolation, and engineering mentorship.",
   focusRoles: [

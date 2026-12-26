@@ -7,7 +7,7 @@ export default function MSAAOverdrawLabPage() {
       <Seo
         title="MSAA + Overdraw Lab — James De Raja"
         description="Landing route for the MSAA-overdraw interaction study covering compounded bandwidth and fragment pressure in Unity XR rendering."
-        canonicalPath="https://jamesderaja.com/lab/msaa-overdraw"
+        canonicalPath="/lab/msaa"
         ogType="article"
         structuredData={{
           '@context': 'https://schema.org',

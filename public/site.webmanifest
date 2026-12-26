@@ -4,8 +4,8 @@
   "description": "Shipped games and measured performance. Unity, XR, and engineering work by James De Raja.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#161817",
-  "theme_color": "#161817",
+  "background_color": "#17101f",
+  "theme_color": "#17101f",
   "icons": [
     {
       "src": "/icon-192.png",

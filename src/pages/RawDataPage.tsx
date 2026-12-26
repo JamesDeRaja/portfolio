@@ -16,7 +16,7 @@ export default function RawDataPage() {
     <div className="min-h-screen bg-void-950">
       <Seo
         title="Profiler Captures & Benchmark Data | James De Raja"
-        description="Machine-readable raw route/data/media inventory for the james.alphaden.club portfolio."
+        description="Raw profiler captures, benchmark data and page inventory behind James De Raja’s Unity and XR performance studies."
         canonicalPath="https://jamesderaja.com/raw-data"
       />
       <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
