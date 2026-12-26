@@ -2,12 +2,14 @@ import LivePreview from "../components/LivePreview";
 import { ArrowUpRight } from "lucide-react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ContactPanel, ProjectCard, StorySections, UpNext } from "../components/Portfolio";
-import { CountUpMetric } from "../components/Motion";
 import { Seo } from "../components/Seo";
 import { categories, portfolioProjects, projectHref } from "../data/portfolio";
 import { projectStories, projectEvidence, projectFlows } from "../data/editorial";
 import { ReadingGuide } from "../components/ReadingGuide";
+import ShareButton from "../components/ShareButton";
+import { breadcrumbs, personId, shareImage, siteUrl } from "../data/seo";
 import NotFoundPage from "./NotFoundPage";
+import Picture from "../components/Picture";
 
 export default function ProjectPage() {
   const { slug } = useParams();
@@ -18,6 +20,8 @@ export default function ProjectPage() {
     project.categories.includes(category.slug),
   );
   const primary = memberships[0];
+  const isBrowserGame = project.tags.includes("Browser game");
+  const pageUrl = `${siteUrl}/projects/${project.slug}`;
   const evidence = projectEvidence[project.slug];
   const flow = projectFlows[project.slug];
   const sections = projectStories[project.slug] ?? project.sections ?? [];
@@ -27,17 +31,27 @@ export default function ProjectPage() {
       className={`portfolio-container project-page accent-${primary?.accent ?? "orange"}`}
     >
       <Seo
-        title={`${project.title} — James De Raja`}
+        title={isBrowserGame ? `${project.title} — Browser Game by James De Raja` : `${project.title} — James De Raja`}
         description={project.summary}
-        ogImage={project.media?.src}
+        ogImage={shareImage(project.media?.src)}
         canonicalPath={`/projects/${project.slug}`}
-        structuredData={{
-          "@context": "https://schema.org",
-          "@type": "CreativeWork",
-          name: project.title,
-          description: project.summary,
-          author: { "@type": "Person", name: "James De Raja" },
-        }}
+        structuredData={[
+          {
+            "@context": "https://schema.org",
+            "@type": project.categories.includes("games") ? "VideoGame" : "CreativeWork",
+            name: project.title,
+            description: project.summary,
+            url: pageUrl,
+            image: new URL(shareImage(project.media?.src), siteUrl).href,
+            keywords: project.tags.join(", "),
+            ...(isBrowserGame && { gamePlatform: "Web browser" }),
+            author: { "@id": personId },
+          },
+          breadcrumbs([
+            ...(primary ? [{ name: primary.title, path: `/${primary.slug}` }] : []),
+            { name: project.title, path: `/projects/${project.slug}` },
+          ]),
+        ]}
       />
       <nav className="breadcrumbs" aria-label="Breadcrumb">
         <Link to="/">Home</Link>
@@ -64,7 +78,7 @@ export default function ProjectPage() {
               ))}
             </ul>
           )}
-          {(project.preview || project.links) && (
+          {!project.detailsPending && (
             <div className="project-actions">
               {project.preview && (
                 <a className="button-primary project-launch-button" href={project.preview.url} target="_blank" rel="noopener noreferrer">
@@ -84,6 +98,7 @@ export default function ProjectPage() {
                   <ArrowUpRight size={17} aria-hidden="true" />
                 </a>
               ))}
+              <ShareButton title={project.title} text={`${project.title}: ${project.summary}`} url={pageUrl} />
             </div>
           )}
         </div>
@@ -91,20 +106,21 @@ export default function ProjectPage() {
       <div className="project-brief" aria-label="Project overview">
         <div><span className="eyebrow">Discipline</span><p>{primary?.title}</p></div>
         <div><span className="eyebrow">Focus</span><p>{project.tags.join(" · ")}</p></div>
-        <div><span className="eyebrow">Inside the project</span><p>{sections.length} sections · context, approach & outcomes</p></div>
+        <div><span className="eyebrow">Inside the project</span><p>{sections.length} {sections.length === 1 ? "section" : "sections"} · context, approach & outcomes</p></div>
       </div>
       {project.media && (
         <figure className="detail-media">
-          <img
+          <Picture
             src={project.media.src}
             alt={project.media.alt}
+            sizes="(max-width: 760px) 92vw, 1200px"
             width="800"
             height="500"
           />
           <figcaption>{project.media.caption ?? project.media.alt}</figcaption>
         </figure>
       )}
-      {evidence && <dl className="project-evidence">{evidence.map((metric) => <div key={metric.label}><dt>{metric.label}</dt><dd><CountUpMetric value={metric.value} /></dd></div>)}</dl>}
+      {evidence && <dl className="project-evidence">{evidence.map((metric) => <div key={metric.label}><dt>{metric.label}</dt><dd>{metric.value}</dd></div>)}</dl>}
       {flow && <figure className="project-flow"><h2>{flow.title}</h2><ol>{flow.steps.map((step, i) => <li key={step.title}><span className="eyebrow">0{i + 1}</span><h3>{step.title}</h3><p>{step.body}</p></li>)}</ol><figcaption>{flow.caption}</figcaption></figure>}
       <div className="editorial-layout">
         <ReadingGuide sections={sections} />
@@ -113,9 +129,10 @@ export default function ProjectPage() {
       {project.preview && <LivePreview key={project.slug} project={project} />}
       {project.gallery?.map((media) => (
         <figure className="detail-media" key={media.src}>
-          <img
+          <Picture
             src={media.src}
             alt={media.alt}
+            sizes="(max-width: 760px) 92vw, 1200px"
             loading="lazy"
             width="800"
             height="500"

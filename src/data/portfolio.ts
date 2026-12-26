@@ -631,6 +631,31 @@ export const portfolioProjects: PortfolioProject[] = [
     ],
   },
   {
+    slug: "my-bookshelf",
+    title: "My Bookshelf",
+    summary:
+      "A personal library and reading journal for arranging books on virtual shelves, tracking your progress, and saving notes by page.",
+    categories: ["projects"],
+    tags: ["Web app", "Reading journal", "Offline-first"],
+    status: "Released",
+    media: {
+      src: "/images/projects/my-bookshelf-banner.webp",
+      alt: "A glowing brass lamp lights a walnut shelf with leather-bound books and a trailing plant.",
+      caption: "My Bookshelf cover art",
+    },
+    links: [{ label: "Open My Bookshelf", href: "https://bookshelf.jamesderaja.com/" }],
+    sections: [
+      {
+        title: "Keep the shelf and the journal together.",
+        body: "Arrange your books on virtual wooden shelves, track how far you’ve read, and save favourite quotes, photos, and notes alongside their page references.",
+      },
+      {
+        title: "Read and write offline.",
+        body: "Your library is stored on your device and works offline without an account. Export it as a backup and import it when you need to restore or move your collection.",
+      },
+    ],
+  },
+  {
     slug: "shophop",
     title: "ShopHop",
     media: {

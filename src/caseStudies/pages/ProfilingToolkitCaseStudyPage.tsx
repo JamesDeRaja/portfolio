@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import Reveal from '../../components/Reveal';
 import { Github, ExternalLink } from 'lucide-react';
 import { Seo } from '../../components/Seo';
 import PageHero from '../../components/PageHero';
@@ -42,7 +42,7 @@ export default function ProfilingToolkitCaseStudyPage() {
         <div className="space-y-6 mt-6">
           {/* Top row: Problem + Approach */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <motion.div
+            <Reveal
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
@@ -58,9 +58,9 @@ export default function ProfilingToolkitCaseStudyPage() {
                 occurs. Switching tools, reproducing conditions, and aligning captures wastes iteration time. The goal
                 was to make key indicators visible in-build and standardize what gets captured for handoff.
               </p>
-            </motion.div>
+            </Reveal>
 
-            <motion.div
+            <Reveal
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.05 }}
@@ -76,11 +76,11 @@ export default function ProfilingToolkitCaseStudyPage() {
                 scenario presets so investigations can run controlled A/B sessions. Standardized capture notes and
                 snapshot conventions so profiler traces and evidence remain comparable across runs.
               </p>
-            </motion.div>
+            </Reveal>
           </div>
 
           {/* Results — full width */}
-          <motion.div
+          <Reveal
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
@@ -96,11 +96,11 @@ export default function ProfilingToolkitCaseStudyPage() {
               more consistent evidence quality via standardized capture protocol, and reduced ambiguity during
               engineering handoff by bundling timing context with captures.
             </p>
-          </motion.div>
+          </Reveal>
 
           {/* Evidence + Mitigation */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <motion.div
+            <Reveal
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
@@ -115,9 +115,9 @@ export default function ProfilingToolkitCaseStudyPage() {
                 Representative outputs include overlay snapshots during spikes, profiler capture references tied to
                 scenario presets, and annotated evidence bundles suitable for teammate handoff.
               </p>
-            </motion.div>
+            </Reveal>
 
-            <motion.div
+            <Reveal
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.05 }}
@@ -133,11 +133,11 @@ export default function ProfilingToolkitCaseStudyPage() {
                 capture, apply targeted fixes (submission, overdraw, bandwidth, scheduling), and re-measure under
                 identical scenario preset.
               </p>
-            </motion.div>
+            </Reveal>
           </div>
 
           {/* GitHub link card */}
-          <motion.div
+          <Reveal
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
@@ -160,7 +160,7 @@ export default function ProfilingToolkitCaseStudyPage() {
               </div>
               <ExternalLink size={12} className="text-slate-600 group-hover:text-neon transition-colors" />
             </a>
-          </motion.div>
+          </Reveal>
         </div>
       </div>
     </div>

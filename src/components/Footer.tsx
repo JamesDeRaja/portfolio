@@ -38,7 +38,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} James De Raja</span>
+          <span suppressHydrationWarning>© {new Date().getFullYear()} James De Raja</span>
           <nav aria-label="Footer navigation">
             {categories.map((category) => (
               <Link key={category.slug} to={`/${category.slug}`}>

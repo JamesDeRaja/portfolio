@@ -19,6 +19,7 @@ import { categories, portfolioProjects, projectHref } from "../data/portfolio";
 import { sectionAnchor } from "./ReadingGuide";
 import { hiringProfile } from "../data/hiring";
 import { projectHooks } from "../data/editorial";
+import Picture from "./Picture";
 
 const icons = {
   games: Gamepad2,
@@ -40,24 +41,28 @@ export function CategoryIcon({
 export function CategoryEntrances() {
   return (
     <div className="area-grid">
-      {categories.map((category, i) => (
+      {categories.map((category) => (
         <Link
           key={category.slug}
           to={`/${category.slug}`}
           className={`area-link accent-${category.accent}`}
         >
-          <div className="flex items-center justify-between">
-            <span className="area-number">0{i + 1}</span>
-            <CategoryIcon category={category} />
-          </div>
-          <div>
-            <h3>{category.title}</h3>
-            <p>{category.summary}</p>
-          </div>
-          <span className="area-arrow">
-            <ArrowUpRight size={19} aria-hidden="true" />
-            <span className="sr-only">Explore {category.title}</span>
-          </span>
+          <img
+            className="area-art"
+            src={`/images/areas/${category.icon}-480.webp`}
+            srcSet={`/images/areas/${category.icon}-480.webp 480w, /images/areas/${category.icon}-960.webp 960w`}
+            sizes="(max-width: 760px) 46vw, 420px"
+            width={960}
+            height={780}
+            loading="lazy"
+            decoding="async"
+            alt=""
+          />
+          <h3>
+            {category.title}
+            <ArrowUpRight size={24} aria-hidden="true" />
+          </h3>
+          <p>{category.summary}</p>
         </Link>
       ))}
     </div>
@@ -99,9 +104,10 @@ export function ProjectCard({
           aria-hidden="true"
         >
           {project.media ? (
-            <img
+            <Picture
               src={project.media.src}
               alt=""
+              sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 420px"
               loading="lazy"
               width="720"
               height="400"
@@ -239,10 +245,11 @@ export function ContactPanel() {
   return (
     <section className="contact-panel" id="contact">
       <div>
-        <p className="eyebrow">Unity & XR opportunities</p>
         <h2>
           Building a game where every frame matters?{" "}
-          <span>Let’s talk.</span>
+          <span>
+            Let’s talk.
+          </span>
         </h2>
         <p className="contact-description">
           Open to senior Unity, XR performance, and rendering roles.
@@ -261,7 +268,7 @@ export function SectionHeading({
   href,
   linkLabel,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   href?: string;
   linkLabel?: string;
@@ -269,8 +276,10 @@ export function SectionHeading({
   return (
     <div className="section-heading">
       <div>
-        <p className="eyebrow">{eyebrow}</p>
-        <h2>{title}</h2>
+        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+        <h2>
+          {title}
+        </h2>
       </div>
       {href && (
         <Link className="text-link" to={href}>

@@ -1,28 +1,43 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
+import { buzz, sound } from "../utils/feedback";
+import { formOnScroll } from "../utils/formOnScroll";
 
 const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Elements that fade/rise into view as the reader scrolls. Kept as selectors so
-// pages get the behavior without every component opting in.
-const revealSelector = [
+// Elements that come together out of pixels as the reader scrolls. Kept as selectors
+// so pages get the behavior without every component opting in.
+const formingSelector = [
+  ".profile-portrait",
+  ".profile-copy > *",
+  ".home-heading > *",
+  ".scale-intro h2",
   ".section-heading",
+  ".contact-panel h2",
+  ".ledger-controls",
+  ".ledger-entry",
+  ".study-copy > *",
+  ".black-hole-view",
+  ".hero-line",
+  ".hero-meter",
+  ".scale-intro > p",
+  ".experience-meta",
+  ".contact-description",
+  ".contact-email",
+  ".experience-record",
+  ".study-image",
+  ".game-tile",
+  ".impact > div",
+  ".role-list li",
+  ".area-link",
+  ".scale-method article",
   ".section-introduction",
   ".project-card",
-  ".hiring-impact > div",
-  ".method-intro",
-  ".method-step",
-  ".role-card",
-  ".experience-record",
-  ".area-link",
-  ".evidence-spread",
-  ".architecture-strip",
   ".story-row",
   ".project-evidence > div",
   ".project-flow li",
   ".detail-media",
-  ".contact-panel > div",
   ".metrics-grid > div",
   ".discipline-intro",
   ".related-projects",
@@ -30,59 +45,26 @@ const revealSelector = [
   ".process-list li",
   ".experiment-grid > a",
   ".related-banner",
+  ".ledger-note",
+  ".home-section > .text-link",
+  ".discovery-browse",
+  ".reading-guide",
+  ".project-brief > div",
+  ".project-memberships",
+  ".pending-project",
+  ".preview-heading",
   ".legacy-content section",
   ".legacy-content .glass-card",
   ".legacy-content figure",
 ].join(",");
 
-/** Observes revealable elements on each route and marks them visible once in view. */
-export function useScrollReveal(routeKey: string) {
+/** Forms the page's elements from pixels as they scroll in, and back into pixels as they scroll out. */
+export function usePixelForming(routeKey: string, layer: RefObject<HTMLElement>) {
   useEffect(() => {
-    if (prefersReducedMotion() || !("IntersectionObserver" in window)) return;
     const root = document.querySelector("main");
-    if (!root) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
-    );
-    const observed = new WeakSet<Element>();
-    const register = () => {
-      root.querySelectorAll<HTMLElement>(revealSelector).forEach((el) => {
-        if (
-          observed.has(el) ||
-          el.classList.contains("is-visible") ||
-          // Leave framer-motion's own animations alone, and avoid nested reveals.
-          el.closest("[style*='opacity']") ||
-          el.parentElement?.closest(".reveal")
-        )
-          return;
-        observed.add(el);
-        const siblings = el.parentElement
-          ? Array.from(el.parentElement.children)
-          : [];
-        el.style.setProperty(
-          "--reveal-delay",
-          `${Math.min(siblings.indexOf(el), 5) * 80}ms`,
-        );
-        el.classList.add("reveal");
-        observer.observe(el);
-      });
-    };
-    register();
-    // Lazy content (previews, galleries) can mount after the route renders.
-    const mutations = new MutationObserver(register);
-    mutations.observe(root, { childList: true, subtree: true });
-    return () => {
-      observer.disconnect();
-      mutations.disconnect();
-    };
-  }, [routeKey]);
+    if (!root || prefersReducedMotion()) return;
+    return formOnScroll(root, layer.current, formingSelector);
+  }, [routeKey, layer]);
 }
 
 /** Cards light up under the pointer: sets --mx/--my for a CSS radial highlight. */
@@ -90,7 +72,7 @@ export function useSpotlight() {
   useEffect(() => {
     const onMove = (event: PointerEvent) => {
       const target = (event.target as Element | null)?.closest<HTMLElement>(
-        ".project-card, .role-card, .area-link, .architecture-strip, .up-next, .experiment-grid > a, .legacy-content .glass-card",
+        ".project-card, .up-next, .experiment-grid > a, .legacy-content .glass-card",
       );
       if (!target) return;
       const rect = target.getBoundingClientRect();
@@ -102,15 +84,26 @@ export function useSpotlight() {
   }, []);
 }
 
+const PROGRESS_BLOCKS = 24;
+
+/** The page's length as a row of blocks, laid one by one as the reader goes. */
 export function ScrollProgress() {
-  const bar = useRef<HTMLDivElement>(null);
+  const row = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    const blocks = Array.from(row.current?.children ?? []);
     let frame = 0;
+    let laid = 0;
     const update = () => {
       frame = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = max > 0 ? window.scrollY / max : 0;
-      bar.current?.style.setProperty("transform", `scaleX(${progress})`);
+      const next = max > 0 ? Math.round((window.scrollY / max) * PROGRESS_BLOCKS) : 0;
+      if (next === laid) return;
+      blocks.forEach((block, i) => block.classList.toggle("is-laid", i < next));
+      if (sound()) {
+        sound()?.tick(next / PROGRESS_BLOCKS);
+        buzz(5);
+      }
+      laid = next;
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -124,74 +117,12 @@ export function ScrollProgress() {
       window.removeEventListener("resize", onScroll);
     };
   }, []);
-  return <div ref={bar} className="scroll-progress" aria-hidden="true" />;
-}
-
-function useInView<T extends Element>() {
-  const ref = useRef<T>(null);
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (!("IntersectionObserver" in window)) {
-      setInView(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.4 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-  return [ref, inView] as const;
-}
-
-/**
- * Counts the leading number of a metric ("8,000+", "5M+", "5 of top 10") up
- * from zero once it scrolls into view. Screen readers get the final value.
- */
-export function CountUpMetric({ value }: { value: string }) {
-  // Ranges like "40 → 9.4 ms" stay static so they never show a wrong pairing.
-  const match = value.includes("→") ? null : value.match(/^([\d,.]+)(.*)$/);
-  const target = match ? Number(match[1].replace(/,/g, "")) : NaN;
-  const decimals = match?.[1].includes(".")
-    ? match[1].split(".")[1].length
-    : 0;
-  const grouped = Boolean(match?.[1].includes(","));
-  const [ref, inView] = useInView<HTMLSpanElement>();
-  const [current, setCurrent] = useState(target);
-
-  useEffect(() => {
-    if (!inView || Number.isNaN(target) || prefersReducedMotion()) return;
-    const duration = 1400;
-    const start = performance.now();
-    let frame = requestAnimationFrame(function tick(now) {
-      const t = Math.min((now - start) / duration, 1);
-      setCurrent(target * (1 - Math.pow(1 - t, 4)));
-      if (t < 1) frame = requestAnimationFrame(tick);
-    });
-    setCurrent(0);
-    return () => cancelAnimationFrame(frame);
-  }, [inView, target]);
-
-  if (!match) return <>{value}</>;
-  const shown = grouped
-    ? Math.round(current).toLocaleString("en-US")
-    : current.toFixed(decimals);
   return (
-    <span ref={ref} className="count-up">
-      <span aria-hidden="true">
-        {shown}
-        {match[2]}
-      </span>
-      <span className="sr-only">{value}</span>
-    </span>
+    <div ref={row} className="scroll-progress" aria-hidden="true">
+      {Array.from({ length: PROGRESS_BLOCKS }, (_, i) => (
+        <i key={i} style={{ backgroundPosition: `${(i / (PROGRESS_BLOCKS - 1)) * 100}% 0` }} />
+      ))}
+    </div>
   );
 }
 
@@ -225,7 +156,10 @@ export function LiveExecutions({ perDay }: { perDay: number }) {
   );
 }
 
-/** Frame-time bars against the 60 fps budget, animated in when visible. */
+/** Bar length at which the shared heat scale reaches its hottest colour. */
+const BAR_HEAT_MS = 40;
+
+/** Frame-time bars against the 60 fps budget. */
 export function FrameBudget({
   rows,
   budget = 16.7,
@@ -235,11 +169,9 @@ export function FrameBudget({
   budget?: number;
   scale?: number;
 }) {
-  const [ref, inView] = useInView<HTMLDivElement>();
   return (
     <div
-      ref={ref}
-      className={`frame-budget${inView ? " is-visible" : ""}`}
+      className="frame-budget"
       role="img"
       aria-label={`Frame time: ${rows
         .map((row) => `${row.label} ${row.ms} ms`)
@@ -253,15 +185,14 @@ export function FrameBudget({
       >
         <span>60 fps · {budget} ms</span>
       </span>
-      {rows.map((row, i) => (
+      {rows.map((row) => (
         <div className="frame-budget-row" key={row.label}>
           <span>{row.label}</span>
           <div>
             <i
-              className={row.ms > budget ? "over" : "under"}
               style={{
                 width: `${(row.ms / scale) * 100}%`,
-                transitionDelay: `${i * 250}ms`,
+                backgroundSize: `${(BAR_HEAT_MS / row.ms) * 100}% 100%`,
               }}
             />
             <b>{row.ms} ms</b>

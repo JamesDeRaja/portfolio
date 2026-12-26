@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import Reveal from '../Reveal';
 
 type MiniBarsProps = {
   title: string;
@@ -41,7 +41,7 @@ export default function MiniBars({
         <div className="grid grid-cols-[56px_1fr_auto] sm:grid-cols-[68px_1fr_auto] items-center gap-2">
           <span className="text-xs text-slate-400">{labelLeft}</span>
           <div className="h-2.5 rounded-full bg-white/5 overflow-hidden">
-            <motion.div
+            <Reveal
               className="h-2.5 rounded-full bg-slate-500"
               initial={{ width: 0 }}
               whileInView={{ width: `${baselineWidth}%` }}
@@ -56,7 +56,7 @@ export default function MiniBars({
           <div className="grid grid-cols-[56px_1fr_auto] sm:grid-cols-[68px_1fr_auto] items-center gap-2">
             <span className="text-xs text-slate-400">{labelRight}</span>
             <div className="h-2.5 rounded-full bg-white/5 overflow-hidden">
-              <motion.div
+              <Reveal
                 className={`h-2.5 rounded-full ${variant === 'gpu' ? 'bg-neon/60' : 'bg-electric/60'}`}
                 initial={{ width: 0 }}
                 whileInView={{ width: `${stressWidth}%` }}

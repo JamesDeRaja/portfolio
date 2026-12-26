@@ -10,10 +10,10 @@ import {
   StorySections,
 } from "../components/Portfolio";
 import { Seo } from "../components/Seo";
-import { labLinks, portfolioProjects } from "../data/portfolio";
+import { labLinks, portfolioProjects, projectHref } from "../data/portfolio";
+import { breadcrumbs, categoryTitles, personId, siteUrl } from "../data/seo";
 import { disciplineGuides } from "../data/editorial";
 import { ReadingGuide } from "../components/ReadingGuide";
-import { CountUpMetric } from "../components/Motion";
 import type { PortfolioCategory } from "../types";
 
 export default function CategoryPage({
@@ -37,7 +37,7 @@ export default function CategoryPage({
             <div key={metric.label}>
               <dt>{metric.label}</dt>
               <dd>
-                <CountUpMetric value={metric.value} />
+                {metric.value}
               </dd>
             </div>
           ))}
@@ -48,15 +48,28 @@ export default function CategoryPage({
       className={`portfolio-container category-page accent-${category.accent}`}
     >
       <Seo
-        title={`${category.title} — James De Raja`}
+        title={categoryTitles[category.slug] ?? `${category.title} — James De Raja`}
         description={category.description}
         canonicalPath={`/${category.slug}`}
-        structuredData={{
-          "@context": "https://schema.org",
-          "@type": "CollectionPage",
-          name: category.title,
-          description: category.description,
-        }}
+        structuredData={[
+          {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: category.title,
+            description: category.description,
+            author: { "@id": personId },
+            mainEntity: {
+              "@type": "ItemList",
+              itemListElement: projects.map((project, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                name: project.title,
+                url: new URL(projectHref(project), siteUrl).href,
+              })),
+            },
+          },
+          breadcrumbs([{ name: category.title, path: `/${category.slug}` }]),
+        ]}
       />
       <nav className="breadcrumbs" aria-label="Breadcrumb">
         <Link to="/">Home</Link>

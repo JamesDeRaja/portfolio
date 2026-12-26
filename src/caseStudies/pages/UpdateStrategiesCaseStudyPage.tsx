@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import Reveal from '../../components/Reveal';
 import PageHero from '../../components/PageHero';
 import MiniBars from '../../components/charts/MiniBars';
 import { Seo } from '../../components/Seo';
@@ -208,7 +208,7 @@ export default function UpdateStrategiesCaseStudyPage() {
 
         {/* Variant Sections */}
         {variants.map((v, vi) => (
-          <motion.section
+          <Reveal as="section"
             key={v.id}
             className="mt-12 space-y-5"
             initial={{ opacity: 0, y: 16 }}
@@ -283,7 +283,7 @@ export default function UpdateStrategiesCaseStudyPage() {
                 </Link>
               </div>
             </div>
-          </motion.section>
+          </Reveal>
         ))}
 
         {/* Frame time bar visualization */}
@@ -338,7 +338,7 @@ export default function UpdateStrategiesCaseStudyPage() {
           <h2 className="text-xl font-semibold text-white">Key Insights</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             {insights.map((insight, i) => (
-              <motion.div
+              <Reveal
                 key={insight.title}
                 className="rounded-2xl border border-neon/10 bg-neon/[0.03] p-4"
                 initial={{ opacity: 0, y: 10 }}
@@ -351,7 +351,7 @@ export default function UpdateStrategiesCaseStudyPage() {
                   <h3 className="text-sm font-semibold text-white">{insight.title}</h3>
                 </div>
                 <p className="text-xs text-slate-400 leading-relaxed pl-6">{insight.body}</p>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </section>

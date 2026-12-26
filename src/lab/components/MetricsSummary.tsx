@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import Reveal from '../../components/Reveal';
 import CountUp from '../../components/CountUp';
 
 type MetricsSummaryProps = {
@@ -33,7 +33,7 @@ export default function MetricsSummary({
   const gpuDeltaColor = deltaColor(stressGpu, baselineGpu);
 
   return (
-    <motion.div
+    <Reveal
       initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45 }}
@@ -123,6 +123,6 @@ export default function MetricsSummary({
           <span className="font-semibold text-white">Bottleneck:</span> {bottleneck}
         </p>
       </div>
-    </motion.div>
+    </Reveal>
   );
 }

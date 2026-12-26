@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import { defaultShareImage, personId, siteUrl } from '../data/seo';
 
 type JsonLd = Record<string, unknown> | Array<Record<string, unknown>>;
 
@@ -22,14 +23,13 @@ export function Seo({
   canonicalPath,
   ogTitle,
   ogDescription,
-  ogImage = '/og-image.png?v=2',
+  ogImage = defaultShareImage,
   ogType = 'website',
   twitterTitle,
   twitterDescription,
   noindex = false,
   structuredData,
 }: SEOProps) {
-  const siteUrl = 'https://jamesderaja.com';
   const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
   const resolvedOgTitle = ogTitle ?? title;
   const resolvedOgDescription = ogDescription ?? description;
@@ -39,9 +39,12 @@ export function Seo({
   const personSchema = {
     '@context': 'https://schema.org',
     '@type': 'Person',
+    '@id': personId,
     name: 'James De Raja',
+    image: `${siteUrl}/images/james.jpg`,
     jobTitle: 'Member Leadership Staff',
-    url: 'https://jamesderaja.com',
+    worksFor: { '@type': 'Organization', name: 'Zoho' },
+    url: siteUrl,
     email: 'jamesderaja@gmail.com',
     address: {
       '@type': 'PostalAddress',
@@ -71,6 +74,9 @@ export function Seo({
       <meta property="og:type" content={ogType} />
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:image" content={resolvedImage} />
+      {ogImage === defaultShareImage && <meta property="og:image:width" content="1200" />}
+      {ogImage === defaultShareImage && <meta property="og:image:height" content="630" />}
+      <meta property="og:image:alt" content={resolvedOgTitle} />
       <meta property="og:site_name" content="James De Raja Portfolio" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={resolvedTwitterTitle} />
