@@ -6,13 +6,13 @@ import { portfolioProjects, projectHref } from "../data/portfolio";
 import "./links.css";
 
 const featured = {
-  slug: "castlewar",
-  description: "Build a toy-brick castle and blast through enemy forts.",
-  action: "Play CastleWar",
+  slug: "chess",
+  description: "Shuffled openings on a 5×6 board.",
+  action: "Play Pocket Shuffle Chess",
 };
 
 const moreProjects = [
-  { slug: "chess", description: "Shuffled openings on a 5×6 board." },
+  { slug: "castlewar", description: "Build a toy-brick castle and blast through enemy forts." },
   { slug: "break-the-news", description: "Send a surprise they can smash open." },
 ];
 
@@ -60,9 +60,9 @@ export default function LinksPage() {
     <div className="bio-links">
       <Seo
         title="Games & Projects | James De Raja"
-        description="Play CastleWar and Pocket Shuffle Chess, or make a surprise with Break the News."
+        description="Play Pocket Shuffle Chess and CastleWar, or make a surprise with Break the News."
         canonicalPath="/links"
-        ogImage="/images/projects/castlewar-banner.jpg"
+        ogImage={collectionBanners[featured.slug]?.src}
       />
       <div className="bio-links__content">
         <main>
